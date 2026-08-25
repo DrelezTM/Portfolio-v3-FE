@@ -15,11 +15,18 @@ export default function Skills() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {/* Programming Languages */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> Programming Languages
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            Programming Languages
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/c.svg" alt="C" />
@@ -59,11 +66,18 @@ export default function Skills() {
                 </div>
 
                 {/* Backend */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> Backend
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            Backend
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/laravel.svg" alt="Laravel PHP" />
@@ -88,11 +102,18 @@ export default function Skills() {
                 </div>
 
                 {/* Frontend */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> Frontend
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            Frontend
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/reactjs.svg" alt="ReactJS" />
@@ -117,11 +138,18 @@ export default function Skills() {
                 </div>
 
                 {/* Database */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> Database
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            Database
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/postgresql.svg" alt="PostgreSQL" />
@@ -141,11 +169,18 @@ export default function Skills() {
                 </div>
 
                 {/* DevOps & Tools */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> DevOps & Tools
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            DevOps & Tools
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/git.svg" alt="Git" />
@@ -170,11 +205,18 @@ export default function Skills() {
                 </div>
 
                 {/* Others */}
-                <div className="p-6 rounded-xl border border-border bg-card/50 card-hover">
-                    <h3 className="font-mono text-sm font-semibold mb-6 text-primary flex items-center gap-2">
-                        <span className="text-emerald-500">&gt;</span> Others
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl border border-border bg-card/50 card-hover overflow-hidden flex flex-col h-full">
+                    <div className="relative flex items-center justify-center px-4 py-3.5 border-b border-border bg-zinc-200 dark:bg-muted/40">
+                        <div className="absolute left-4 flex items-center gap-1.5">
+                            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <h3 className="font-mono text-sm font-semibold text-foreground">
+                            Others
+                        </h3>
+                    </div>
+                    <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start flex-1">
                         <div
                             className="flex items-center gap-3 p-2.5 rounded-lg border border-border/80 bg-card/30 hover:bg-card/80 transition-colors">
                             <img width="20px" src="./assets/icons/arduino.svg" alt="Arduino" />
