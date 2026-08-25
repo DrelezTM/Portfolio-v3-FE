@@ -1,4 +1,5 @@
 import React from 'react';
+import { User, ArrowRight } from 'lucide-react';
 
 export default function Articles() {
     const articles = [
@@ -73,16 +74,12 @@ export default function Articles() {
                                 </a>
                                 <div className="flex items-center justify-between border-t border-border/50 pt-4 mt-auto">
                                     <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
-                                        <svg className="w-3.5 h-3.5 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                        </svg>
+                                        <User className="w-3.5 h-3.5 text-muted-foreground" strokeWidth="2" />
                                         {article.author}
                                     </span>
                                     <a href={`#article-${article.id}`} className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
                                         Read more
-                                        <svg className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                        </svg>
+                                        <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth="2" />
                                     </a>
                                 </div>
                             </div>

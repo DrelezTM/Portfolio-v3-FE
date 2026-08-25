@@ -1,3 +1,5 @@
+import { Terminal, PenTool, Cpu } from 'lucide-react';
+
 export default function Hero() {
     return (
         <>
@@ -64,17 +66,17 @@ export default function Hero() {
 
                                 <div className="absolute bottom-2 left-2 p-6 bg-background hover:bg-accent border border-border rounded-full animate-float-slow">
                                     {/* terminal */}
-                                    <svg className="text-primary/80 w-7 h-7 feather feather-terminal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                                    <Terminal className="text-primary/80 w-7 h-7" strokeWidth="2" />
                                 </div>
 
                                 <div className="absolute bottom-32 -left-8 p-6 bg-background hover:bg-accent border border-border  rounded-full animate-float-medium">
                                     {/* pen-tools */}
-                                    <svg className="text-primary/80 w-7 h-7 feather feather-pen-tool" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                                    <PenTool className="text-primary/80 w-7 h-7" strokeWidth="2" />
                                 </div>
 
                                 <div className="absolute -bottom-8 left-32 p-6 bg-background hover:bg-accent border border-border  rounded-full animate-float-fast">
                                     {/* cpu */}
-                                    <svg className="text-primary/80 w-7 h-7 feather feather-cpu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                                    <Cpu className="text-primary/80 w-7 h-7" strokeWidth="2" />
                                 </div>
                             </div>
                         </div>

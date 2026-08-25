@@ -1,3 +1,5 @@
+import { ExternalLink, Award, GraduationCap } from 'lucide-react';
+
 export default function Certificates() {
   return (
     <>
@@ -39,12 +41,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
@@ -56,11 +53,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -73,12 +66,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
@@ -90,11 +78,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -107,12 +91,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
@@ -124,11 +103,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -141,12 +116,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
@@ -158,11 +128,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -175,12 +141,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
@@ -192,11 +153,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -209,11 +166,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Medali Emas
@@ -225,11 +178,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -242,12 +191,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Belajar
@@ -259,11 +203,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -276,12 +216,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Data Science
@@ -293,11 +228,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -310,12 +241,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Fundamental
@@ -327,11 +253,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -344,12 +266,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Python
@@ -361,11 +278,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -378,12 +291,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">R
@@ -395,11 +303,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -412,11 +316,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Medali Emas
@@ -428,11 +328,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -445,11 +341,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1 Web
@@ -462,11 +354,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -479,11 +367,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1
@@ -495,11 +379,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -512,11 +392,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 4 Web
@@ -529,11 +405,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -546,11 +418,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 3 Web
@@ -563,11 +431,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -580,12 +444,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Belajar
@@ -597,11 +456,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -614,12 +469,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Memulai
@@ -631,11 +481,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -648,12 +494,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Social Media
@@ -666,11 +507,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -683,11 +520,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
                             <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <circle cx="12" cy="8" r="7"></circle>
-                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-                                </svg>
+                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1
@@ -700,11 +533,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -717,12 +546,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Computer
@@ -735,11 +559,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -752,12 +572,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Kecerdasan
@@ -769,11 +584,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -786,12 +597,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Python Essentials 1</h3>
@@ -802,11 +608,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
@@ -819,12 +621,7 @@ export default function Certificates() {
                             <span
                                 className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
                             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2"
-                                    viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                    <path
-                                        d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
+                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
                             </div>
                         </div>
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">JavaScript Essentials 1</h3>
@@ -835,11 +632,7 @@ export default function Certificates() {
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
                             View certificate
-                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2"
-                                viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round"
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                            </svg>
+                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                         </a>
                     </div>
                 </div>
