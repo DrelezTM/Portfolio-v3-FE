@@ -48,7 +48,7 @@ export default function Certificates() {
                             Understanding of HTML</h3>
                         <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/11_-HFzPvImdAAx_-WxvIBFI0zcmJ0UAA/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -73,7 +73,7 @@ export default function Certificates() {
                             Understanding of JavaScript</h3>
                         <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1hEWMmgUBSlE8WnucMmuFrK6H3q4icEVU/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -98,7 +98,7 @@ export default function Certificates() {
                             Understanding of PHP</h3>
                         <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1LRuTV1rPlKnoyeMLDOqJvteEb-0maNm9/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -123,7 +123,7 @@ export default function Certificates() {
                             Understanding of CSS</h3>
                         <p className="text-sm text-muted-foreground mb-4">Sololearn · Februari 2022</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1T7vTuaxWpEMbZ8ZtLk264bDfkDf_5uJG/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -148,7 +148,7 @@ export default function Certificates() {
                             Understanding of Python for Beginners</h3>
                         <p className="text-sm text-muted-foreground mb-4">Sololearn · Februari 2022</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1oUHhzt1Ovl2CFUPksA9vApw26PRCieBj/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -173,7 +173,7 @@ export default function Certificates() {
                             Informatika Tingkat SMA/K 2023 - Olimpiade Nasional Sains dan Bahasa (ONSB)</h3>
                         <p className="text-sm text-muted-foreground mb-4">Braindicator Indonesia · Januari 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1GZZFCu0Hc5FrfMy2atRglxYnFdpmrfvS/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -198,7 +198,7 @@ export default function Certificates() {
                             Dasar Pemrograman Web</h3>
                         <p className="text-sm text-muted-foreground mb-4">Dicoding · Desember 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1-i0M4jPQd2IqQDbuzdZncTLpdKj8XrLS/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -223,7 +223,7 @@ export default function Certificates() {
                             Fundamental</h3>
                         <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1nIAVJiRsED9Vcxrf2oZrZftpYcGXfB3e/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -248,7 +248,7 @@ export default function Certificates() {
                             SQL Using SELECT Statement</h3>
                         <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1-kqJOQFOz8eJM1jaD1JmC8jKq1nqMNjC/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -273,7 +273,7 @@ export default function Certificates() {
                             Fundamental for Data Science</h3>
                         <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1WOscbPFtTlVgmy2a9VGvaMRvzSACNb5A/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -298,7 +298,7 @@ export default function Certificates() {
                             Fundamental for Data Science</h3>
                         <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1CuSRoVHl5RmNNEAxuVWJBpZeXh51_3qS/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -323,7 +323,7 @@ export default function Certificates() {
                             Informatika Tingkat SMA/K 2025 - Indonesian Science and Student Olympiad (ISSA)</h3>
                         <p className="text-sm text-muted-foreground mb-4">Academy Berprestasi ID · Maret 2024</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1F8XSsLfq0cQSKJC6UCiw-tGIxsuxmI1V/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -349,7 +349,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office & Bekasi
                             Regency RPL Teacher Council (MGMP) · April 2024</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/10uiUvHjrWT6k9Y-WJxUTO3vGqO3xvkNf/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -374,7 +374,7 @@ export default function Certificates() {
                             Projek Karya Syntax - SMK Telekomunikasi Telesandi Bekasi</h3>
                         <p className="text-sm text-muted-foreground mb-4">Syntax Community · April 2024</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1ZFF-QmMpV9PRj65eAu1E7DwM-LGwriLU/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -400,7 +400,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office · Juni 2024
                         </p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1ZBzCLB5Ro0rCX-lRfDXIPBjgyRWbtKrd/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -426,7 +426,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office & Bekasi
                             Regency RPL Teacher Council (MGMP) · Februari 2025</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1-tfObvEhM0fjn_ilPNeq9R_cXqCjx5op/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -451,7 +451,7 @@ export default function Certificates() {
                             Dasar AI</h3>
                         <p className="text-sm text-muted-foreground mb-4">Dicoding · Oktober 2025</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1-pA_qhnTchqZTdJZ8V10TlA7LC-B6juL/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -476,7 +476,7 @@ export default function Certificates() {
                             Pemrograman dengan Python</h3>
                         <p className="text-sm text-muted-foreground mb-4">Dicoding · Oktober 2025</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/14rJfpknjiWjPL5-mdlmG4GNtVi6JJEp-/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -502,7 +502,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">Pusat Pengembangan Literasi Digital (Komdigi) ·
                             Oktober 2025</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1wONfE-nqjITIpS3ee9m_f31c_ENFMbDW/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -528,7 +528,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">HIMATIK Politeknik Negeri Jakarta · November 2025
                         </p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1btArXFZHrg7p72et7BHkWn28sZrI5VmA/view?usp=drive_link"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -554,7 +554,7 @@ export default function Certificates() {
                         <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & Politeknik Negeri
                             Jakarta · November 2025</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1wgQXl1OtBom1MXjw5zZk3VeMUzo3JlUU/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -579,7 +579,7 @@ export default function Certificates() {
                             Buatan (AI) untuk Pemula</h3>
                         <p className="text-sm text-muted-foreground mb-4">HP Life · April 2026</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1PeffJjx-JjNI20aTDcnHheIazEipaiPB/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -603,7 +603,7 @@ export default function Certificates() {
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Python Essentials 1</h3>
                         <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & Python Institute · May 2026</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1uERbDJsHXs9m63el89YHReoyd4zWdQrb/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
@@ -627,7 +627,7 @@ export default function Certificates() {
                         <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">JavaScript Essentials 1</h3>
                         <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & JS Institute · May 2026</p>
                     </div>
-                    <div className="pt-4 border-t border-border/50 mt-auto flex items-center justify-between">
+                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
                         <a href="https://drive.google.com/file/d/1CBrj-ap6FJ0oijImdeKz1ReuRl_Q6ZjU/view?usp=sharing"
                             target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">

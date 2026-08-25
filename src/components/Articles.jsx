@@ -54,7 +54,7 @@ export default function Articles() {
                                     alt={article.title}
                                     className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
                                 />
-                                <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-border/50 text-xs font-medium text-foreground">
+                                <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-border/80 text-xs font-medium text-foreground">
                                     {article.date}
                                 </div>
                             </div>
@@ -72,7 +72,7 @@ export default function Articles() {
                                         {article.description}
                                     </p>
                                 </a>
-                                <div className="flex items-center justify-between border-t border-border/50 pt-4 mt-auto">
+                                <div className="flex items-center justify-between border-t border-border/80 pt-4 mt-auto">
                                     <span className="text-xs font-medium text-foreground flex items-center gap-1.5">
                                         <User className="w-3.5 h-3.5 text-muted-foreground" strokeWidth="2" />
                                         {article.author}
@@ -85,6 +85,16 @@ export default function Articles() {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="mt-12 flex justify-center">
+                    <a
+                        href="/articles"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border bg-card hover:bg-accent hover:text-primary text-sm font-medium transition-all duration-300 group shadow-sm"
+                    >
+                        <span>View all articles</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 text-primary" strokeWidth="2" />
+                    </a>
                 </div>
             </div>
         </section>
