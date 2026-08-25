@@ -1,7 +1,7 @@
 export default function Skills() {
   return (
     <>
-<section id="skills" className="relative py-24 bg-blueprint">
+<section id="skills" className="relative py-24 border-t border-b border-border bg-card/20">
         <div className="max-w-6xl mx-auto px-6">
             <div className="mb-16 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 mb-6">

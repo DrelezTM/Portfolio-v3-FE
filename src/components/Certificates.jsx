@@ -1,7 +1,7 @@
 export default function Certificates() {
   return (
     <>
-    <section id="certificates" className="relative py-24 border-t border-border bg-blueprint">
+    <section id="certificates" className="relative py-24 border-t border-border bg-grid">
         <div className="max-w-6xl mx-auto px-6">
             <div className="mb-16 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 mb-6">

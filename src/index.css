@@ -64,6 +64,7 @@
   /* Grid Background Pattern */
   .bg-grid {
     background-size: 40px 40px;
+    background-attachment: fixed;
     background-image:
       linear-gradient(to right, hsl(var(--border) / 0.3) 1px, transparent 1px),
       linear-gradient(to bottom, hsl(var(--border) / 0.3) 1px, transparent 1px);
@@ -78,6 +79,7 @@
   /* Blueprint Grid */
   .bg-blueprint {
     background-size: 20px 20px;
+    background-attachment: fixed;
     background-image:
       linear-gradient(to right, hsl(var(--primary) / 0.08) 1px, transparent 1px),
       linear-gradient(to bottom, hsl(var(--primary) / 0.08) 1px, transparent 1px);
