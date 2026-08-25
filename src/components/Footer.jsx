@@ -4,7 +4,7 @@ export default function Footer() {
             <footer className="border-t border-border py-8 bg-background">
                 <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-2">
-                        <img width="20px" src="./assets/ziids.svg" alt="Logo" />
+                        <img width="20px" src="./assets/ziids.webp" alt="Logo" />
                         <span className="font-mono text-sm text-muted-foreground">yazidyusuf.my.id</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
