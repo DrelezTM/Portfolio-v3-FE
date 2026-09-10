@@ -34,7 +34,7 @@ export default function Navbar() {
         <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
             <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <img width="30px" src="./assets/ziids.svg" alt="Logo" />
+                    <img width="30px" src="./assets/ziids.webp" alt="Logo" />
                 </div>
 
                 <div className="hidden md:flex items-center gap-8">
