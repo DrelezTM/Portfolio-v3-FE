@@ -4,14 +4,41 @@ const STORAGE_BASE_URL = (
   API_BASE_URL.replace(/\/api\/v1\/?$/, '') + '/storage'
 ).replace(/\/+$/, '');
 
+export const TOKEN_KEY = 'auth_token';
+export const USER_KEY = 'auth_user';
+
+export function getStoredToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+export function setStoredAuth(token, user) {
+  if (token) localStorage.setItem(TOKEN_KEY, token);
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
+export function clearStoredAuth() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+}
+
 export async function fetchApi(endpoint, options = {}) {
   const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const token = getStoredToken();
+  const isFormData = options.body instanceof FormData;
+
+  const headers = {
+    Accept: 'application/json',
+    ...(!isFormData && options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...options.headers,
+  };
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
-    headers: {
-      Accept: 'application/json',
-      ...options.headers,
-    },
+    headers,
+    body: isFormData || typeof options.body === 'string' || !options.body
+      ? options.body
+      : JSON.stringify(options.body),
   });
 
   let data = null;
@@ -50,10 +77,85 @@ export function formatMonthYear(dateString) {
   return formatDate(dateString, { year: 'numeric', month: 'short' });
 }
 
+export function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s.-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
 export const api = {
+  // Public portfolio endpoints
   getSkills: () => fetchApi('/skills/groups?limit=50'),
   getProjects: () => fetchApi('/projects?limit=50'),
   getJourneys: () => fetchApi('/journeys'),
   getCertificates: () => fetchApi('/certificates?limit=50'),
   getArticles: (limit = 3) => fetchApi(`/articles?limit=${limit}`),
+
+  // Auth endpoints
+  login: (payload) => fetchApi('/auth/login', { method: 'POST', body: payload }),
+  register: (payload) => fetchApi('/auth/register', { method: 'POST', body: payload }),
+  logout: () => fetchApi('/auth/logout', { method: 'POST' }),
+  getProfile: () => fetchApi('/profiles'),
+
+  // Posts (admin & author)
+  getPosts: (params = '') => fetchApi(`/posts${params ? `?${params}` : '?limit=50'}`),
+  createPost: (formData) => fetchApi('/posts', { method: 'POST', body: formData }),
+  updatePost: (id, formData) => fetchApi(`/posts/${id}`, { method: 'POST', body: formData }),
+  deletePost: (id) => fetchApi(`/posts/${id}`, { method: 'DELETE' }),
+
+  // Projects (admin & author)
+  createProject: (formData) => fetchApi('/projects', { method: 'POST', body: formData }),
+  updateProject: (id, formData) => fetchApi(`/projects/${id}`, { method: 'POST', body: formData }),
+  deleteProject: (id) => fetchApi(`/projects/${id}`, { method: 'DELETE' }),
+
+  // Journeys (admin & author)
+  createJourney: (payload) => fetchApi('/journeys', { method: 'POST', body: payload }),
+  updateJourney: (id, payload) => fetchApi(`/journeys/${id}`, { method: 'PUT', body: payload }),
+  deleteJourney: (id) => fetchApi(`/journeys/${id}`, { method: 'DELETE' }),
+
+  // Certificates (admin & author)
+  createCertificate: (payload) => fetchApi('/certificates', { method: 'POST', body: payload }),
+  updateCertificate: (id, payload) => fetchApi(`/certificates/${id}`, { method: 'PUT', body: payload }),
+  deleteCertificate: (id) => fetchApi(`/certificates/${id}`, { method: 'DELETE' }),
+
+  // Categories
+  getCategories: () => fetchApi('/categories?limit=50'),
+  createCategory: (payload) => fetchApi('/categories', { method: 'POST', body: payload }),
+  updateCategory: (id, payload) => fetchApi(`/categories/${id}`, { method: 'PUT', body: payload }),
+  deleteCategory: (id) => fetchApi(`/categories/${id}`, { method: 'DELETE' }),
+
+  // Tags
+  getTags: () => fetchApi('/tags?limit=50'),
+  createTag: (payload) => fetchApi('/tags', { method: 'POST', body: payload }),
+  updateTag: (id, payload) => fetchApi(`/tags/${id}`, { method: 'PUT', body: payload }),
+  deleteTag: (id) => fetchApi(`/tags/${id}`, { method: 'DELETE' }),
+
+  // Technologies
+  getTechnologies: () => fetchApi('/technologies?limit=50'),
+  createTechnology: (payload) => fetchApi('/technologies', { method: 'POST', body: payload }),
+  updateTechnology: (id, payload) => fetchApi(`/technologies/${id}`, { method: 'PUT', body: payload }),
+  deleteTechnology: (id) => fetchApi(`/technologies/${id}`, { method: 'DELETE' }),
+
+  // Comments
+  getComments: () => fetchApi('/comments?limit=50'),
+  toggleApproveComment: (id) => fetchApi(`/comments/${id}/approve`, { method: 'PATCH' }),
+  deleteComment: (id) => fetchApi(`/comments/${id}`, { method: 'DELETE' }),
+
+  // Skills (admin only for mutations)
+  createSkillGroup: (payload) => fetchApi('/skills/groups', { method: 'POST', body: payload }),
+  updateSkillGroup: (id, payload) => fetchApi(`/skills/groups/${id}`, { method: 'PUT', body: payload }),
+  deleteSkillGroup: (id) => fetchApi(`/skills/groups/${id}`, { method: 'DELETE' }),
+  getSkillItems: () => fetchApi('/skills/items?limit=50'),
+  createSkillItem: (formData) => fetchApi('/skills/items', { method: 'POST', body: formData }),
+  updateSkillItem: (id, formData) => fetchApi(`/skills/items/${id}`, { method: 'POST', body: formData }),
+  deleteSkillItem: (id) => fetchApi(`/skills/items/${id}`, { method: 'DELETE' }),
+
+  // Users (admin only)
+  getUsers: () => fetchApi('/users?limit=50'),
+  createUser: (payload) => fetchApi('/users', { method: 'POST', body: payload }),
+  updateUser: (id, payload) => fetchApi(`/users/${id}`, { method: 'PUT', body: payload }),
+  deleteUser: (id) => fetchApi(`/users/${id}`, { method: 'DELETE' }),
 };
