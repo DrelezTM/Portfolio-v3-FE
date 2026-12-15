@@ -5,7 +5,6 @@ import {
     Briefcase,
     CheckCircle2,
     Code2,
-    ExternalLink,
     FileText,
     FolderKanban,
     Hash,
@@ -461,22 +460,10 @@ export default function DashboardPage() {
                         </button>
                         <Link to="/" className="flex items-center gap-2.5">
                             <img width="28px" src="/assets/ziids.webp" alt="Logo" />
-                            <span className="font-mono text-sm font-semibold hidden sm:inline">Dashboard</span>
                         </Link>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-500">
-                            {user?.role}
-                        </span>
                     </div>
 
                     <div className="flex items-center gap-2 sm:gap-3">
-                        <Link
-                            to="/"
-                            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border bg-card/50 text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                        >
-                            View Site
-                            <ExternalLink className="w-3 h-3" />
-                        </Link>
-
                         <button
                             onClick={toggleTheme}
                             className="inline-flex items-center justify-center rounded-md hover:bg-accent hover:text-accent-foreground h-9 w-9 p-0 relative"

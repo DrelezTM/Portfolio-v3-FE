@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Loader2, Moon, Sun, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../hooks/useTheme';
 
 export default function RegisterPage() {
     const navigate = useNavigate();
     const { isAuthenticated, initializing, register } = useAuth();
-    useTheme();
+    const { isDark, toggleTheme } = useTheme();
 
     const [form, setForm] = useState({
         fullname: '',
@@ -200,6 +200,18 @@ export default function RegisterPage() {
                     </div>
                 </div>
             </main>
+
+            {/* Floating Theme Toggle */}
+            <button
+                onClick={toggleTheme}
+                type="button"
+                aria-label="Toggle theme"
+                className="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center h-11 w-11 rounded-full border border-border bg-card/80 backdrop-blur-xl shadow-lg text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+                <Sun className={`h-5 w-5 transition-all ${isDark ? '-rotate-90 scale-0' : 'rotate-0 scale-100'}`} />
+                <Moon className={`absolute h-5 w-5 transition-all ${isDark ? 'rotate-0 scale-100' : 'rotate-90 scale-0'}`} />
+                <span className="sr-only">Toggle theme</span>
+            </button>
         </div>
     );
 }
