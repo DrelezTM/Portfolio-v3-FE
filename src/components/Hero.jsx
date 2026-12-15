@@ -1,6 +1,16 @@
+import { useEffect, useRef, useState } from 'react';
 import { Terminal, PenTool, Cpu } from 'lucide-react';
 
 export default function Hero() {
+    const imgRef = useRef(null);
+    const [imageLoaded, setImageLoaded] = useState(false);
+
+    useEffect(() => {
+        if (imgRef.current?.complete && imgRef.current?.naturalWidth > 0) {
+            setImageLoaded(true);
+        }
+    }, []);
+
     return (
         <>
             <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-grid py-20 lg:py-0"
@@ -48,8 +58,24 @@ export default function Hero() {
                                 {/* Tech background elements */}
                                 <div
                                     className="absolute inset-0 rounded-2xl border border-border bg-card/50 overflow-hidden shadow-2xl">
+                                    {/* Real loading skeleton until profile image finishes loading */}
+                                    {!imageLoaded && (
+                                        <div
+                                            aria-hidden="true"
+                                            className="absolute inset-0 animate-pulse bg-muted-foreground/15"
+                                        />
+                                    )}
                                     {/* Profile picture */}
-                                    <img src="./assets/full.webp" alt="Yazid Yusuf" className="w-full h-full object-cover hover:grayscale-0 transition-all duration-500" />
+                                    <img
+                                        ref={imgRef}
+                                        src="./assets/full.webp"
+                                        alt="Yazid Yusuf"
+                                        onLoad={() => setImageLoaded(true)}
+                                        onError={() => setImageLoaded(true)}
+                                        className={`w-full h-full object-cover hover:grayscale-0 transition-all duration-500 ${
+                                            imageLoaded ? 'opacity-100' : 'opacity-0'
+                                        }`}
+                                    />
                                     <div
                                         className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60">
                                     </div>

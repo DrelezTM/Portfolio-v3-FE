@@ -1,644 +1,185 @@
+import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Award, GraduationCap } from 'lucide-react';
+import { api, formatMonthYear } from '../lib/api';
+
+const FILTERS = [
+    { key: 'all', label: 'All' },
+    { key: 'competition', label: 'Competition' },
+    { key: 'training', label: 'Training' },
+];
 
 export default function Certificates() {
-  return (
-    <>
-    <section id="certificates" className="relative py-24 border-t border-border bg-grid">
-        <div className="max-w-6xl mx-auto px-6">
-            <div className="mb-16 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 mb-6">
-                    <span className="text-xs font-mono text-emerald-500">04 — Certificates</span>
+    const [certificates, setCertificates] = useState([]);
+    const [filter, setFilter] = useState('all');
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let active = true;
+        api.getCertificates()
+            .then((res) => {
+                if (!active) return;
+                setCertificates(res?.certificates?.data || []);
+            })
+            .catch((err) => {
+                if (!active) return;
+                setError(err.message || 'Failed to load certificates.');
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    const filteredCertificates = useMemo(() => {
+        if (filter === 'all') return certificates;
+        return certificates.filter((cert) => cert.type === filter);
+    }, [certificates, filter]);
+
+    return (
+        <section id="certificates" className="relative py-24 border-t border-border bg-grid">
+            <div className="max-w-6xl mx-auto px-6">
+                <div className="mb-16 text-left">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 mb-6">
+                        <span className="text-xs font-mono text-emerald-500">04 — Certificates</span>
+                    </div>
+                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2 typewriter-trigger">
+                        Achievements & certifications
+                    </h2>
+                    <p className="text-sm text-muted-foreground max-w-2xl font-normal">
+                        Competitions, training, and certifications I&apos;ve completed.
+                    </p>
                 </div>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-2 typewriter-trigger">Achievements &
-                    certifications</h2>
-                <p className="text-sm text-muted-foreground max-w-2xl font-normal">Competitions, training, and
-                    certifications I've completed.</p>
+
+                {/* Filter Buttons */}
+                <div className="flex flex-wrap gap-2 mb-12" id="certificate-filters">
+                    {FILTERS.map((item) => {
+                        const isActive = filter === item.key;
+                        return (
+                            <button
+                                key={item.key}
+                                type="button"
+                                data-filter={item.key}
+                                onClick={() => setFilter(item.key)}
+                                className={`cert-filter-btn px-4 py-2 text-xs font-mono rounded-md border transition-all duration-300 ${
+                                    isActive
+                                        ? 'border-primary bg-primary text-primary-foreground'
+                                        : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-accent'
+                                }`}
+                            >
+                                {item.label}
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {loading && (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label="Loading certificates">
+                        {[1, 2, 3].map((n) => (
+                            <div
+                                key={n}
+                                className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between h-full p-6 animate-pulse"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-4">
+                                        <div className="h-5 w-20 rounded bg-muted-foreground/15" />
+                                        <div className="w-8 h-8 rounded-lg bg-muted-foreground/15" />
+                                    </div>
+                                    <div className="space-y-2 mb-3">
+                                        <div className="h-4 w-full rounded bg-muted-foreground/20" />
+                                        <div className="h-4 w-3/4 rounded bg-muted-foreground/20" />
+                                    </div>
+                                    <div className="h-3.5 w-1/2 rounded bg-muted-foreground/15 mb-4" />
+                                </div>
+                                <div className="pt-4 border-t border-border/80 mt-auto">
+                                    <div className="h-3.5 w-28 rounded bg-muted-foreground/15" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                {!loading && error && (
+                    <div className="rounded-xl border border-border bg-card/50 p-6 text-sm text-muted-foreground">
+                        Unable to load certificates: {error}
+                    </div>
+                )}
+
+                {!loading && !error && filteredCertificates.length === 0 && (
+                    <div className="rounded-xl border border-border bg-card/50 p-6 text-sm text-muted-foreground">
+                        No certificates found.
+                    </div>
+                )}
+
+                {!loading && !error && filteredCertificates.length > 0 && (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="certificates-grid">
+                        {filteredCertificates.map((cert) => {
+                            const isCompetition = cert.type === 'competition';
+                            return (
+                                <div
+                                    key={cert.id}
+                                    data-category={cert.type}
+                                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6"
+                                >
+                                    <div>
+                                        <div className="flex items-center justify-between mb-4">
+                                            <span
+                                                className={`px-2.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider ${
+                                                    isCompetition
+                                                        ? 'bg-amber-500/10 text-amber-500'
+                                                        : 'bg-emerald-500/10 text-emerald-500'
+                                                }`}
+                                            >
+                                                {isCompetition ? 'Competition' : 'Training'}
+                                            </span>
+                                            <div
+                                                className={`w-8 h-8 rounded-lg flex items-center justify-center ${
+                                                    isCompetition ? 'bg-amber-500/10' : 'bg-emerald-500/10'
+                                                }`}
+                                            >
+                                                {isCompetition ? (
+                                                    <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
+                                                ) : (
+                                                    <GraduationCap
+                                                        className="w-4 h-4 text-emerald-500"
+                                                        strokeWidth="2"
+                                                    />
+                                                )}
+                                            </div>
+                                        </div>
+                                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
+                                            {cert.title}
+                                        </h3>
+                                        <p className="text-sm text-muted-foreground mb-4">
+                                            {cert.issuer} · {formatMonthYear(cert.date)}
+                                        </p>
+                                    </div>
+                                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
+                                        {cert.url ? (
+                                            <a
+                                                href={cert.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
+                                            >
+                                                View certificate
+                                                <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
+                                            </a>
+                                        ) : (
+                                            <span className="text-xs text-muted-foreground italic">
+                                                No link available
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
             </div>
-
-            {/* Filter Buttons */}
-            <div className="flex flex-wrap gap-2 mb-12" id="certificate-filters">
-                <button data-filter="all"
-                    className="cert-filter-btn px-4 py-2 text-xs font-mono rounded-md border border-primary bg-primary text-primary-foreground transition-all duration-300">
-                    All
-                </button>
-                <button data-filter="competition"
-                    className="cert-filter-btn px-4 py-2 text-xs font-mono rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-300">
-                    Competition
-                </button>
-                <button data-filter="training"
-                    className="cert-filter-btn px-4 py-2 text-xs font-mono rounded-md border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-300">
-                    Training
-                </button>
-            </div>
-
-            {/* Certificates Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="certificates-grid">
-                {/* Certificate: Understanding of HTML */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                            Understanding of HTML</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/11_-HFzPvImdAAx_-WxvIBFI0zcmJ0UAA/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Understanding of JavaScript */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                            Understanding of JavaScript</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1hEWMmgUBSlE8WnucMmuFrK6H3q4icEVU/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Understanding of PHP */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                            Understanding of PHP</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Sololearn · May 2021</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1LRuTV1rPlKnoyeMLDOqJvteEb-0maNm9/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Understanding of CSS */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                            Understanding of CSS</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Sololearn · Februari 2022</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1T7vTuaxWpEMbZ8ZtLk264bDfkDf_5uJG/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Understanding of Python for Beginners */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                            Understanding of Python for Beginners</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Sololearn · Februari 2022</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1oUHhzt1Ovl2CFUPksA9vApw26PRCieBj/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Medali Emas Informatika Tingkat SMA/K 2023 - Olimpiade Nasional Sains dan Bahasa (ONSB) */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Medali Emas
-                            Informatika Tingkat SMA/K 2023 - Olimpiade Nasional Sains dan Bahasa (ONSB)</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Braindicator Indonesia · Januari 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1GZZFCu0Hc5FrfMy2atRglxYnFdpmrfvS/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Belajar Dasar Pemrograman Web */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Belajar
-                            Dasar Pemrograman Web</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Dicoding · Desember 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1-i0M4jPQd2IqQDbuzdZncTLpdKj8XrLS/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Data Science Fundamental */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Data Science
-                            Fundamental</h3>
-                        <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1nIAVJiRsED9Vcxrf2oZrZftpYcGXfB3e/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Fundamental SQL Using SELECT Statement */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Fundamental
-                            SQL Using SELECT Statement</h3>
-                        <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1-kqJOQFOz8eJM1jaD1JmC8jKq1nqMNjC/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Python Fundamental for Data Science */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Python
-                            Fundamental for Data Science</h3>
-                        <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1WOscbPFtTlVgmy2a9VGvaMRvzSACNb5A/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: R Fundamental for Data Science */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">R
-                            Fundamental for Data Science</h3>
-                        <p className="text-sm text-muted-foreground mb-4">DQLab · Desember 2023</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1CuSRoVHl5RmNNEAxuVWJBpZeXh51_3qS/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Medali Emas Informatika Tingkat SMA/K 2025 - Indonesian Science and Student Olympiad (ISSA) */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Medali Emas
-                            Informatika Tingkat SMA/K 2025 - Indonesian Science and Student Olympiad (ISSA)</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Academy Berprestasi ID · Maret 2024</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1F8XSsLfq0cQSKJC6UCiw-tGIxsuxmI1V/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Juara 1 Web Technologies 2024 - LKS Kab Bekasi */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1 Web
-                            Technologies 2024 - LKS Kab Bekasi</h3>
-                        <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office & Bekasi
-                            Regency RPL Teacher Council (MGMP) · April 2024</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/10uiUvHjrWT6k9Y-WJxUTO3vGqO3xvkNf/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Juara 1 Projek Karya Syntax - SMK Telekomunikasi Telesandi Bekasi */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1
-                            Projek Karya Syntax - SMK Telekomunikasi Telesandi Bekasi</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Syntax Community · April 2024</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1ZFF-QmMpV9PRj65eAu1E7DwM-LGwriLU/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Juara 4 Web Technologies 2024 - LKS Prov Jawa Barat */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 4 Web
-                            Technologies 2024 - LKS Prov Jawa Barat</h3>
-                        <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office · Juni 2024
-                        </p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1ZBzCLB5Ro0rCX-lRfDXIPBjgyRWbtKrd/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Juara 3 Web Technologies 2025 - LKS Kab Bekasi */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 3 Web
-                            Technologies 2025 - LKS Kab Bekasi</h3>
-                        <p className="text-sm text-muted-foreground mb-4">West Java Provincial Education Office & Bekasi
-                            Regency RPL Teacher Council (MGMP) · Februari 2025</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1-tfObvEhM0fjn_ilPNeq9R_cXqCjx5op/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Belajar Dasar AI */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Belajar
-                            Dasar AI</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Dicoding · Oktober 2025</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1-pA_qhnTchqZTdJZ8V10TlA7LC-B6juL/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Memulai Pemrograman dengan Python */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Memulai
-                            Pemrograman dengan Python</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Dicoding · Oktober 2025</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/14rJfpknjiWjPL5-mdlmG4GNtVi6JJEp-/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Social Media Management untuk Brand Digital Micro Skill */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Social Media
-                            Management untuk Brand Digital Micro Skill</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Pusat Pengembangan Literasi Digital (Komdigi) ·
-                            Oktober 2025</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1wONfE-nqjITIpS3ee9m_f31c_ENFMbDW/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Juara 1 Hackathon CSFest 2025 - CSFEST 2025 */}
-                <div data-category="competition"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-500 uppercase tracking-wider">Competition</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <Award className="w-4 h-4 text-amber-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Juara 1
-                            Hackathon CSFest 2025 - CSFEST 2025</h3>
-                        <p className="text-sm text-muted-foreground mb-4">HIMATIK Politeknik Negeri Jakarta · November 2025
-                        </p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1btArXFZHrg7p72et7BHkWn28sZrI5VmA/view?usp=drive_link"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Computer Hardware Basics */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Computer
-                            Hardware Basics</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & Politeknik Negeri
-                            Jakarta · November 2025</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1wgQXl1OtBom1MXjw5zZk3VeMUzo3JlUU/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Kecerdasan Buatan (AI) untuk Pemula */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Kecerdasan
-                            Buatan (AI) untuk Pemula</h3>
-                        <p className="text-sm text-muted-foreground mb-4">HP Life · April 2026</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1PeffJjx-JjNI20aTDcnHheIazEipaiPB/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: Python Essentials 1 */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">Python Essentials 1</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & Python Institute · May 2026</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1uERbDJsHXs9m63el89YHReoyd4zWdQrb/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-
-                {/* Certificate: JavaScript Essentials 1 */}
-                <div data-category="training"
-                    className="cert-item group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between transition-all duration-300 h-full p-6">
-                    <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span
-                                className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 uppercase tracking-wider">Training</span>
-                            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                                <GraduationCap className="w-4 h-4 text-emerald-500" strokeWidth="2" />
-                            </div>
-                        </div>
-                        <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">JavaScript Essentials 1</h3>
-                        <p className="text-sm text-muted-foreground mb-4">Cisco Networking Academy & JS Institute · May 2026</p>
-                    </div>
-                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
-                        <a href="https://drive.google.com/file/d/1CBrj-ap6FJ0oijImdeKz1ReuRl_Q6ZjU/view?usp=sharing"
-                            target="_blank" rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
-                            View certificate
-                            <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    </>
-  );
+        </section>
+    );
 }
