@@ -357,4 +357,151 @@
     white-space: nowrap;
     animation: typing 2s steps(30, end);
   }
+
+  /* TipTap Rich Text Editor */
+  .tiptap-editor p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground) / 0.6);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .tiptap-editor h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 1.25rem 0 0.5rem;
+  }
+
+  .tiptap-editor h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .tiptap-editor h4 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.35rem;
+  }
+
+  .tiptap-editor p {
+    margin: 0.5rem 0;
+  }
+
+  .tiptap-editor ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  .tiptap-editor ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+  }
+
+  .tiptap-editor blockquote {
+    border-left: 3px solid #10b981;
+    padding-left: 1rem;
+    margin: 0.75rem 0;
+    color: hsl(var(--muted-foreground));
+    font-style: italic;
+  }
+
+  .tiptap-editor code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: hsl(var(--muted));
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+  }
+
+  .tiptap-editor pre {
+    font-family: 'JetBrains Mono', monospace;
+    background: #0d0d0d;
+    color: #e5e5e5;
+    padding: 0.875rem 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+  }
+
+  .tiptap-editor .tiptap-codeblock-pre {
+    margin: 0;
+    padding: 0.875rem;
+    border-radius: 0;
+    background: transparent;
+    line-height: 1.5rem;
+  }
+
+  /* Syntax highlighting (highlight.js / lowlight dark theme) */
+  .tiptap-editor .hljs-comment,
+  .tiptap-editor .hljs-quote {
+    color: #6a737d;
+    font-style: italic;
+  }
+
+  .tiptap-editor .hljs-keyword,
+  .tiptap-editor .hljs-selector-tag,
+  .tiptap-editor .hljs-subst,
+  .tiptap-editor .hljs-meta {
+    color: #f472b6;
+  }
+
+  .tiptap-editor .hljs-string,
+  .tiptap-editor .hljs-doctag,
+  .tiptap-editor .hljs-regexp,
+  .tiptap-editor .hljs-addition {
+    color: #34d399;
+  }
+
+  .tiptap-editor .hljs-number,
+  .tiptap-editor .hljs-literal,
+  .tiptap-editor .hljs-boolean {
+    color: #fb923c;
+  }
+
+  .tiptap-editor .hljs-title,
+  .tiptap-editor .hljs-title.function_,
+  .tiptap-editor .hljs-section,
+  .tiptap-editor .hljs-selector-id {
+    color: #60a5fa;
+  }
+
+  .tiptap-editor .hljs-type,
+  .tiptap-editor .hljs-title.class_,
+  .tiptap-editor .hljs-built_in,
+  .tiptap-editor .hljs-attr,
+  .tiptap-editor .hljs-attribute {
+    color: #facc15;
+  }
+
+  .tiptap-editor .hljs-variable,
+  .tiptap-editor .hljs-template-variable,
+  .tiptap-editor .hljs-tag,
+  .tiptap-editor .hljs-name,
+  .tiptap-editor .hljs-deletion {
+    color: #f87171;
+  }
+
+  .tiptap-editor .hljs-symbol,
+  .tiptap-editor .hljs-bullet,
+  .tiptap-editor .hljs-link {
+    color: #38bdf8;
+  }
+
+  .tiptap-editor pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .tiptap-editor hr {
+    border: none;
+    border-top: 1px solid hsl(var(--border));
+    margin: 1.25rem 0;
+  }
 }

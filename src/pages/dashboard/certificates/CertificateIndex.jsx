@@ -1,0 +1,119 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { api, formatMonthYear } from '../../../lib/api';
+import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+
+export default function CertificateIndex() {
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const loadItems = useCallback(async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const res = await api.getCertificates();
+            setItems(res?.certificates?.data || []);
+        } catch (err) {
+            setError(err.message || 'Failed to load certificates.');
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        loadItems();
+    }, [loadItems]);
+
+    const handleDelete = async (id) => {
+        if (!window.confirm('Are you sure you want to delete this certificate?')) return;
+        try {
+            await api.deleteCertificate(id);
+            loadItems();
+        } catch (err) {
+            setError(err.message || 'Failed to delete certificate.');
+        }
+    };
+
+    return (
+        <div>
+            <PageHeader badge="Dashboard — Certificates" title="Manage Certificates">
+                <button
+                    type="button"
+                    onClick={loadItems}
+                    className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                >
+                    <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                    Refresh
+                </button>
+                <Link
+                    to="/dashboard/certificates/create"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
+                >
+                    <Plus className="w-4 h-4" />
+                    Add New
+                </Link>
+            </PageHeader>
+
+            {error && (
+                <div className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs font-mono text-destructive dark:text-red-400">
+                    {error}
+                </div>
+            )}
+
+            {loading ? (
+                <TableSkeleton />
+            ) : items.length === 0 ? (
+                <div className="rounded-xl border border-border bg-card/50 p-8 text-center text-sm text-muted-foreground">
+                    No certificates found yet.
+                </div>
+            ) : (
+                <div className="space-y-3">
+                    {items.map((item) => (
+                        <div
+                            key={item.id}
+                            className="rounded-xl border border-border bg-card/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-primary/30 transition-colors"
+                        >
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-2 mb-1">
+                                    <span
+                                        className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase ${
+                                            item.type === 'competition'
+                                                ? 'bg-amber-500/10 text-amber-500'
+                                                : 'bg-emerald-500/10 text-emerald-500'
+                                        }`}
+                                    >
+                                        {item.type}
+                                    </span>
+                                    <h3 className="font-semibold text-sm">{item.title}</h3>
+                                </div>
+                                <p className="text-xs text-muted-foreground">
+                                    {item.issuer} · {formatMonthYear(item.date)}
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                                <Link
+                                    to={`/dashboard/certificates/${item.id}/edit`}
+                                    state={{ item }}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                    aria-label="Edit certificate"
+                                >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDelete(item.id)}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-red-500 hover:border-red-500/40 transition-colors"
+                                    aria-label="Delete certificate"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}

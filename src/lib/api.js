@@ -105,6 +105,7 @@ export const api = {
   createPost: (formData) => fetchApi('/posts', { method: 'POST', body: formData }),
   updatePost: (id, formData) => fetchApi(`/posts/${id}`, { method: 'POST', body: formData }),
   deletePost: (id) => fetchApi(`/posts/${id}`, { method: 'DELETE' }),
+  uploadPostImage: (formData) => fetchApi('/posts/upload-image', { method: 'POST', body: formData }),
 
   // Projects (admin & author)
   createProject: (formData) => fetchApi('/projects', { method: 'POST', body: formData }),

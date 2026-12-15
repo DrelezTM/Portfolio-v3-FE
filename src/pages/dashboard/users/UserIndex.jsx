@@ -1,0 +1,113 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { api } from '../../../lib/api';
+import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+
+export default function UserIndex() {
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const loadItems = useCallback(async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const res = await api.getUsers();
+            setItems(res?.users?.data || []);
+        } catch (err) {
+            setError(err.message || 'Failed to load users.');
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        loadItems();
+    }, [loadItems]);
+
+    const handleDelete = async (id) => {
+        if (!window.confirm('Are you sure you want to delete this user?')) return;
+        try {
+            await api.deleteUser(id);
+            loadItems();
+        } catch (err) {
+            setError(err.message || 'Failed to delete user.');
+        }
+    };
+
+    return (
+        <div>
+            <PageHeader badge="Dashboard — Users" title="Manage Users">
+                <button
+                    type="button"
+                    onClick={loadItems}
+                    className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                >
+                    <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                    Refresh
+                </button>
+                <Link
+                    to="/dashboard/users/create"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-medium hover:bg-primary/90 transition-colors"
+                >
+                    <Plus className="w-4 h-4" />
+                    Add New
+                </Link>
+            </PageHeader>
+
+            {error && (
+                <div className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs font-mono text-destructive dark:text-red-400">
+                    {error}
+                </div>
+            )}
+
+            {loading ? (
+                <TableSkeleton />
+            ) : items.length === 0 ? (
+                <div className="rounded-xl border border-border bg-card/50 p-8 text-center text-sm text-muted-foreground">
+                    No users found yet.
+                </div>
+            ) : (
+                <div className="space-y-3">
+                    {items.map((item) => (
+                        <div
+                            key={item.id}
+                            className="rounded-xl border border-border bg-card/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-primary/30 transition-colors"
+                        >
+                            <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                                    <h3 className="font-semibold text-sm">{item.fullname}</h3>
+                                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-500/10 text-emerald-500">
+                                        {item.role}
+                                    </span>
+                                </div>
+                                <p className="text-xs font-mono text-muted-foreground">
+                                    @{item.username} · {item.email}
+                                </p>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                                <Link
+                                    to={`/dashboard/users/${item.id}/edit`}
+                                    state={{ item }}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                    aria-label="Edit user"
+                                >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDelete(item.id)}
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-red-500 hover:border-red-500/40 transition-colors"
+                                    aria-label="Delete user"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
