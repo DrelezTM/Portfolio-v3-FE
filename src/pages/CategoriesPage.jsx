@@ -5,7 +5,7 @@ import PublicLayout from '../components/PublicLayout';
 import Pagination from '../components/dashboard/Pagination';
 import { api } from '../lib/api';
 
-const PER_PAGE = 9;
+const PER_PAGE = 10;
 
 export default function CategoriesPage() {
     const [categories, setCategories] = useState([]);

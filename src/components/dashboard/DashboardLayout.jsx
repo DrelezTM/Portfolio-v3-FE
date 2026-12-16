@@ -46,13 +46,13 @@ export default function DashboardLayout() {
         { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
         { to: '/dashboard/articles', label: 'Articles', icon: FileText },
         { to: '/dashboard/categories', label: 'Categories', icon: Layers },
+        { to: '/dashboard/tags', label: 'Tags', icon: Tag },
         { to: '/dashboard/comments', label: 'Comments', icon: MessageSquare },
         ...(isAdmin
             ? [
                   { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban, adminOnly: true },
                   { to: '/dashboard/journeys', label: 'Journeys', icon: Briefcase, adminOnly: true },
                   { to: '/dashboard/certificates', label: 'Certificates', icon: Award, adminOnly: true },
-                  { to: '/dashboard/tags', label: 'Tags', icon: Tag, adminOnly: true },
                   { to: '/dashboard/skills', label: 'Skills', icon: Hash, adminOnly: true },
                   { to: '/dashboard/users', label: 'Users', icon: Users, adminOnly: true },
               ]

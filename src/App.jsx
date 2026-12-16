@@ -61,6 +61,10 @@ function App() {
                         <Route path="categories/create" element={<CategoryForm />} />
                         <Route path="categories/:id/edit" element={<CategoryForm />} />
 
+                        <Route path="tags" element={<TagIndex />} />
+                        <Route path="tags/create" element={<TagForm />} />
+                        <Route path="tags/:id/edit" element={<TagForm />} />
+
                         <Route path="comments" element={<CommentIndex />} />
 
                         <Route element={<AdminRoute />}>
@@ -75,10 +79,6 @@ function App() {
                             <Route path="certificates" element={<CertificateIndex />} />
                             <Route path="certificates/create" element={<CertificateForm />} />
                             <Route path="certificates/:id/edit" element={<CertificateForm />} />
-
-                            <Route path="tags" element={<TagIndex />} />
-                            <Route path="tags/create" element={<TagForm />} />
-                            <Route path="tags/:id/edit" element={<TagForm />} />
 
                             <Route path="skills" element={<SkillIndex />} />
                             <Route path="skills/groups/create" element={<SkillGroupForm />} />

@@ -5,7 +5,7 @@ import PublicLayout from '../components/PublicLayout';
 import Pagination from '../components/dashboard/Pagination';
 import { api } from '../lib/api';
 
-const PER_PAGE = 12;
+const PER_PAGE = 10;
 
 export default function TagsPage() {
     const [tags, setTags] = useState([]);

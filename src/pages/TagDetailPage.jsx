@@ -111,7 +111,7 @@ export default function TagDetailPage() {
                                     No projects linked to this tag yet.
                                 </div>
                             ) : (
-                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div className="space-y-4">
                                     {projects.map((project) => {
                                         const hasDualGithub = Boolean(project.github && project.github2);
                                         const thumbnailUrl = getMediaUrl(project.thumbnail) || '/assets/dummy/screen.webp';
@@ -119,9 +119,9 @@ export default function TagDetailPage() {
                                         return (
                                             <div
                                                 key={project.id}
-                                                className="group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col h-full w-full"
+                                                className="group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col md:flex-row w-full"
                                             >
-                                                <div className="aspect-video relative overflow-hidden bg-muted/30">
+                                                <div className="aspect-video md:aspect-auto md:w-72 lg:w-80 shrink-0 relative overflow-hidden bg-muted/30">
                                                     <img
                                                         src={thumbnailUrl}
                                                         alt={project.name}
@@ -132,7 +132,7 @@ export default function TagDetailPage() {
                                                         className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
                                                     />
                                                 </div>
-                                                <div className="p-6 flex flex-col flex-1">
+                                                <div className="p-6 flex flex-col flex-1 min-w-0">
                                                     <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
                                                         {project.name}
                                                     </h3>
