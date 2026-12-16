@@ -46,15 +46,15 @@ export default function DashboardLayout() {
     const navItems = [
         { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
         { to: '/dashboard/articles', label: 'Articles', icon: FileText },
-        { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban },
-        { to: '/dashboard/journeys', label: 'Journeys', icon: Briefcase },
-        { to: '/dashboard/certificates', label: 'Certificates', icon: Award },
         { to: '/dashboard/categories', label: 'Categories', icon: Layers },
-        { to: '/dashboard/tags', label: 'Tags', icon: Tag },
-        { to: '/dashboard/technologies', label: 'Technologies', icon: Code2 },
         { to: '/dashboard/comments', label: 'Comments', icon: MessageSquare },
         ...(isAdmin
             ? [
+                  { to: '/dashboard/projects', label: 'Projects', icon: FolderKanban, adminOnly: true },
+                  { to: '/dashboard/journeys', label: 'Journeys', icon: Briefcase, adminOnly: true },
+                  { to: '/dashboard/certificates', label: 'Certificates', icon: Award, adminOnly: true },
+                  { to: '/dashboard/tags', label: 'Tags', icon: Tag, adminOnly: true },
+                  { to: '/dashboard/technologies', label: 'Technologies', icon: Code2, adminOnly: true },
                   { to: '/dashboard/skills', label: 'Skills', icon: Hash, adminOnly: true },
                   { to: '/dashboard/users', label: 'Users', icon: Users, adminOnly: true },
               ]

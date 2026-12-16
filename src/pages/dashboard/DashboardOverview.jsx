@@ -24,16 +24,18 @@ export default function DashboardOverview() {
         setLoading(true);
         setError('');
         try {
-            const calls = [
-                api.getPosts(),
-                api.getProjects(),
-                api.getJourneys(),
-                api.getCertificates(),
-                api.getComments(),
-            ];
-            if (isAdmin) calls.push(api.getSkills(), api.getUsers());
+            const calls = [api.getPosts(), api.getComments()];
+            if (isAdmin) {
+                calls.push(
+                    api.getProjects(),
+                    api.getJourneys(),
+                    api.getCertificates(),
+                    api.getSkills(),
+                    api.getUsers()
+                );
+            }
 
-            const [postsRes, projectsRes, journeysRes, certsRes, commentsRes, skillsRes, usersRes] =
+            const [postsRes, commentsRes, projectsRes, journeysRes, certsRes, skillsRes, usersRes] =
                 await Promise.all(calls);
 
             const journeyCount =
@@ -42,12 +44,12 @@ export default function DashboardOverview() {
 
             setStats({
                 posts: postsRes?.articles?.total ?? postsRes?.articles?.data?.length ?? 0,
-                projects: projectsRes?.projects?.total ?? projectsRes?.projects?.data?.length ?? 0,
-                journeys: journeyCount,
-                certificates: certsRes?.certificates?.total ?? certsRes?.certificates?.data?.length ?? 0,
                 comments: commentsRes?.comments?.total ?? commentsRes?.comments?.data?.length ?? 0,
                 ...(isAdmin
                     ? {
+                          projects: projectsRes?.projects?.total ?? projectsRes?.projects?.data?.length ?? 0,
+                          journeys: journeyCount,
+                          certificates: certsRes?.certificates?.total ?? certsRes?.certificates?.data?.length ?? 0,
                           skills: skillsRes?.skills?.total ?? skillsRes?.skills?.data?.length ?? 0,
                           users: usersRes?.users?.total ?? usersRes?.users?.data?.length ?? 0,
                       }
@@ -66,12 +68,12 @@ export default function DashboardOverview() {
 
     const cards = [
         { to: '/dashboard/articles', label: 'Articles', value: stats?.posts ?? 0, icon: FileText },
-        { to: '/dashboard/projects', label: 'Projects', value: stats?.projects ?? 0, icon: FolderKanban },
-        { to: '/dashboard/journeys', label: 'Journeys', value: stats?.journeys ?? 0, icon: Briefcase },
-        { to: '/dashboard/certificates', label: 'Certificates', value: stats?.certificates ?? 0, icon: Award },
         { to: '/dashboard/comments', label: 'Comments', value: stats?.comments ?? 0, icon: MessageSquare },
         ...(isAdmin
             ? [
+                  { to: '/dashboard/projects', label: 'Projects', value: stats?.projects ?? 0, icon: FolderKanban },
+                  { to: '/dashboard/journeys', label: 'Journeys', value: stats?.journeys ?? 0, icon: Briefcase },
+                  { to: '/dashboard/certificates', label: 'Certificates', value: stats?.certificates ?? 0, icon: Award },
                   { to: '/dashboard/skills', label: 'Skill Groups', value: stats?.skills ?? 0, icon: Hash },
                   { to: '/dashboard/users', label: 'Users', value: stats?.users ?? 0, icon: Users },
               ]
@@ -80,7 +82,7 @@ export default function DashboardOverview() {
 
     return (
         <div>
-            <PageHeader badge="Dashboard — Overview" title={`Welcome, ${user?.fullname}`}>
+            <PageHeader badge="Dashboard — Overview" title={`Welcome, ${user?.fullname}!`}>
                 <button
                     type="button"
                     onClick={loadStats}

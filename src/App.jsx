@@ -1,5 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -26,6 +26,11 @@ import SkillItemForm from './pages/dashboard/skills/SkillItemForm';
 import UserIndex from './pages/dashboard/users/UserIndex';
 import UserForm from './pages/dashboard/users/UserForm';
 
+function AdminRoute() {
+    const { isAdmin } = useAuth();
+    return isAdmin ? <Outlet /> : <Navigate to="/dashboard" replace />;
+}
+
 function App() {
     return (
         <AuthProvider>
@@ -42,41 +47,43 @@ function App() {
                         <Route path="articles/create" element={<ArticleForm />} />
                         <Route path="articles/:id/edit" element={<ArticleForm />} />
 
-                        <Route path="projects" element={<ProjectIndex />} />
-                        <Route path="projects/create" element={<ProjectForm />} />
-                        <Route path="projects/:id/edit" element={<ProjectForm />} />
-
-                        <Route path="journeys" element={<JourneyIndex />} />
-                        <Route path="journeys/create" element={<JourneyForm />} />
-                        <Route path="journeys/:id/edit" element={<JourneyForm />} />
-
-                        <Route path="certificates" element={<CertificateIndex />} />
-                        <Route path="certificates/create" element={<CertificateForm />} />
-                        <Route path="certificates/:id/edit" element={<CertificateForm />} />
-
                         <Route path="categories" element={<CategoryIndex />} />
                         <Route path="categories/create" element={<CategoryForm />} />
                         <Route path="categories/:id/edit" element={<CategoryForm />} />
 
-                        <Route path="tags" element={<TagIndex />} />
-                        <Route path="tags/create" element={<TagForm />} />
-                        <Route path="tags/:id/edit" element={<TagForm />} />
-
-                        <Route path="technologies" element={<TechnologyIndex />} />
-                        <Route path="technologies/create" element={<TechnologyForm />} />
-                        <Route path="technologies/:id/edit" element={<TechnologyForm />} />
-
                         <Route path="comments" element={<CommentIndex />} />
 
-                        <Route path="skills" element={<SkillIndex />} />
-                        <Route path="skills/groups/create" element={<SkillGroupForm />} />
-                        <Route path="skills/groups/:id/edit" element={<SkillGroupForm />} />
-                        <Route path="skills/items/create" element={<SkillItemForm />} />
-                        <Route path="skills/items/:id/edit" element={<SkillItemForm />} />
+                        <Route element={<AdminRoute />}>
+                            <Route path="projects" element={<ProjectIndex />} />
+                            <Route path="projects/create" element={<ProjectForm />} />
+                            <Route path="projects/:id/edit" element={<ProjectForm />} />
 
-                        <Route path="users" element={<UserIndex />} />
-                        <Route path="users/create" element={<UserForm />} />
-                        <Route path="users/:id/edit" element={<UserForm />} />
+                            <Route path="journeys" element={<JourneyIndex />} />
+                            <Route path="journeys/create" element={<JourneyForm />} />
+                            <Route path="journeys/:id/edit" element={<JourneyForm />} />
+
+                            <Route path="certificates" element={<CertificateIndex />} />
+                            <Route path="certificates/create" element={<CertificateForm />} />
+                            <Route path="certificates/:id/edit" element={<CertificateForm />} />
+
+                            <Route path="tags" element={<TagIndex />} />
+                            <Route path="tags/create" element={<TagForm />} />
+                            <Route path="tags/:id/edit" element={<TagForm />} />
+
+                            <Route path="technologies" element={<TechnologyIndex />} />
+                            <Route path="technologies/create" element={<TechnologyForm />} />
+                            <Route path="technologies/:id/edit" element={<TechnologyForm />} />
+
+                            <Route path="skills" element={<SkillIndex />} />
+                            <Route path="skills/groups/create" element={<SkillGroupForm />} />
+                            <Route path="skills/groups/:id/edit" element={<SkillGroupForm />} />
+                            <Route path="skills/items/create" element={<SkillItemForm />} />
+                            <Route path="skills/items/:id/edit" element={<SkillItemForm />} />
+
+                            <Route path="users" element={<UserIndex />} />
+                            <Route path="users/create" element={<UserForm />} />
+                            <Route path="users/:id/edit" element={<UserForm />} />
+                        </Route>
                     </Route>
 
                     <Route path="*" element={<Navigate to="/" replace />} />
