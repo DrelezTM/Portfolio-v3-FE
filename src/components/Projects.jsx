@@ -136,43 +136,49 @@ export default function Projects() {
                                                 ))}
                                             </div>
                                         )}
-                                        <div className="flex items-center justify-between border-t border-border/80 pt-4 text-xs mt-auto gap-2">
-                                            {project.github ? (
-                                                <a
-                                                    href={project.github}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                                                >
-                                                    <GithubIcon />
-                                                    {hasDualGithub ? 'GitHub BE' : 'GitHub Repo'}
-                                                </a>
-                                            ) : (
-                                                <span className="text-muted-foreground italic">No Repository</span>
-                                            )}
+                                        <div className="flex items-center justify-between border-t border-border/80 pt-4 text-xs mt-auto gap-3 flex-wrap">
+                                            <div className="flex items-center gap-3 flex-wrap">
+                                                {project.github ? (
+                                                    <a
+                                                        href={project.github}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                                                    >
+                                                        <GithubIcon />
+                                                        {hasDualGithub ? 'GitHub BE' : 'GitHub Repo'}
+                                                    </a>
+                                                ) : (
+                                                    !project.github2 && (
+                                                        <span className="text-muted-foreground italic">No Repository</span>
+                                                    )
+                                                )}
 
-                                            {hasDualGithub ? (
-                                                <a
-                                                    href={project.github2}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-                                                >
-                                                    <GithubIcon />
-                                                    GitHub FE
-                                                </a>
-                                            ) : project.url ? (
+                                                {project.github2 && (
+                                                    <a
+                                                        href={project.github2}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                                                    >
+                                                        <GithubIcon />
+                                                        {hasDualGithub ? 'GitHub FE' : 'GitHub Repo'}
+                                                    </a>
+                                                )}
+                                            </div>
+
+                                            {project.url ? (
                                                 <a
                                                     href={project.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1.5 text-primary hover:underline"
+                                                    className="inline-flex items-center gap-1.5 text-primary hover:underline shrink-0"
                                                 >
                                                     Live Demo
                                                     <ExternalLink className="w-3.5 h-3.5" strokeWidth="2" />
                                                 </a>
                                             ) : (
-                                                <span className="text-muted-foreground italic">No Live Demo</span>
+                                                <span className="text-muted-foreground italic shrink-0">No Live Demo</span>
                                             )}
                                         </div>
                                     </div>
