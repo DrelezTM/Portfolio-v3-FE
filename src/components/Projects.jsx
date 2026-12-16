@@ -95,7 +95,7 @@ export default function Projects() {
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {projects.map((project) => {
                             const hasDualGithub = Boolean(project.github && project.github2);
-                            const thumbnailUrl = getMediaUrl(project.thumbnail);
+                            const thumbnailUrl = getMediaUrl(project.thumbnail) || '/assets/dummy/screen.webp';
 
                             return (
                                 <div
@@ -103,17 +103,15 @@ export default function Projects() {
                                     className="group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col h-full w-full"
                                 >
                                     <div className="aspect-video relative overflow-hidden bg-muted/30">
-                                        {thumbnailUrl ? (
-                                            <img
-                                                src={thumbnailUrl}
-                                                alt={project.name}
-                                                className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
-                                            />
-                                        ) : (
-                                            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-muted-foreground">
-                                                No preview
-                                            </div>
-                                        )}
+                                        <img
+                                            src={thumbnailUrl}
+                                            alt={project.name}
+                                            onError={(e) => {
+                                                e.currentTarget.onerror = null;
+                                                e.currentTarget.src = '/assets/dummy/screen.webp';
+                                            }}
+                                            className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
+                                        />
                                     </div>
                                     <div className="p-6 flex flex-col flex-1">
                                         <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">

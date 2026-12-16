@@ -84,7 +84,7 @@ export default function Articles() {
                 {!loading && !error && articles.length > 0 && (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {articles.map((article) => {
-                            const thumbnailUrl = getMediaUrl(article.thumbnail);
+                            const thumbnailUrl = getMediaUrl(article.thumbnail) || '/assets/dummy/thumbnail.webp';
                             const authorName = article.user?.fullname || article.user?.username || 'Unknown';
 
                             return (
@@ -93,17 +93,15 @@ export default function Articles() {
                                     className="group card-hover glow rounded-xl border border-border bg-card overflow-hidden flex flex-col h-full w-full"
                                 >
                                     <div className="aspect-video relative overflow-hidden bg-muted/30">
-                                        {thumbnailUrl ? (
-                                            <img
-                                                src={thumbnailUrl}
-                                                alt={article.title}
-                                                className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
-                                            />
-                                        ) : (
-                                            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-muted-foreground">
-                                                No thumbnail
-                                            </div>
-                                        )}
+                                        <img
+                                            src={thumbnailUrl}
+                                            alt={article.title}
+                                            onError={(e) => {
+                                                e.currentTarget.onerror = null;
+                                                e.currentTarget.src = '/assets/dummy/thumbnail.webp';
+                                            }}
+                                            className="w-full h-full object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-500"
+                                        />
                                         {article.created_at && (
                                             <div className="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-border/80 text-xs font-medium text-foreground">
                                                 {formatDate(article.created_at)}
