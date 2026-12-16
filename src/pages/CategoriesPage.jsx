@@ -140,31 +140,28 @@ export default function CategoriesPage() {
                                                     {publishedArticles.length} articles
                                                 </span>
                                             </div>
-                                            <h2 className="text-lg font-semibold mb-1 group-hover:text-primary transition-colors">
-                                                {cat.name}
-                                            </h2>
-                                            <p className="text-xs font-mono text-muted-foreground/80 mb-3">/{cat.slug}</p>
-                                            {cat.description && (
-                                                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                                                    {cat.description}
-                                                </p>
-                                            )}
+                                            <Link to={`/categories/${cat.slug}`} className="block">
+                                                <h2 className="text-lg font-semibold mb-1 group-hover:text-primary transition-colors">
+                                                    {cat.name}
+                                                </h2>
+                                                <p className="text-xs font-mono text-muted-foreground/80 mb-3">/{cat.slug}</p>
+                                                {cat.description && (
+                                                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                                                        {cat.description}
+                                                    </p>
+                                                )}
+                                            </Link>
                                         </div>
 
-                                        {publishedArticles.length > 0 && (
-                                            <div className="pt-4 border-t border-border/80 space-y-2 mt-auto">
-                                                {publishedArticles.slice(0, 3).map((article) => (
-                                                    <Link
-                                                        key={article.id}
-                                                        to={`/articles/${article.slug}`}
-                                                        className="flex items-center justify-between gap-2 text-xs text-muted-foreground hover:text-primary transition-colors"
-                                                    >
-                                                        <span className="truncate">{article.title}</span>
-                                                        <ArrowRight className="w-3 h-3 shrink-0" />
-                                                    </Link>
-                                                ))}
-                                            </div>
-                                        )}
+                                        <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between">
+                                            <Link
+                                                to={`/categories/${cat.slug}`}
+                                                className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                                            >
+                                                View articles
+                                                <ArrowRight className="w-3.5 h-3.5" />
+                                            </Link>
+                                        </div>
                                     </div>
                                 );
                             })}

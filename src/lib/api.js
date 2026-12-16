@@ -144,6 +144,7 @@ export const api = {
   // Categories
   getCategories: ({ page = 1, limit = 50, search = '' } = {}) =>
     fetchApi(`/categories${buildQuery({ page, limit, search })}`),
+  getCategoryBySlug: (slug) => fetchApi(`/categories/${encodeURIComponent(slug)}`),
   createCategory: (payload) => fetchApi('/categories', { method: 'POST', body: payload }),
   updateCategory: (id, payload) => fetchApi(`/categories/${id}`, { method: 'PUT', body: payload }),
   deleteCategory: (id) => fetchApi(`/categories/${id}`, { method: 'DELETE' }),
@@ -151,6 +152,7 @@ export const api = {
   // Tags
   getTags: ({ page = 1, limit = 50, search = '' } = {}) =>
     fetchApi(`/tags${buildQuery({ page, limit, search })}`),
+  getTagBySlug: (slug) => fetchApi(`/tags/${encodeURIComponent(slug)}`),
   createTag: (payload) => fetchApi('/tags', { method: 'POST', body: payload }),
   updateTag: (id, payload) => fetchApi(`/tags/${id}`, { method: 'PUT', body: payload }),
   deleteTag: (id) => fetchApi(`/tags/${id}`, { method: 'DELETE' }),

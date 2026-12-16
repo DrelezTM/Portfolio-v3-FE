@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { api, getMediaUrl } from '../lib/api';
 
@@ -127,12 +128,13 @@ export default function Projects() {
                                         {project.tags?.length > 0 && (
                                             <div className="flex flex-wrap gap-2 mb-4">
                                                 {project.tags.map((tag) => (
-                                                    <span
+                                                    <Link
                                                         key={tag.id}
-                                                        className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-500"
+                                                        to={`/tags/${tag.slug}`}
+                                                        className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors"
                                                     >
                                                         {tag.name}
-                                                    </span>
+                                                    </Link>
                                                 ))}
                                             </div>
                                         )}

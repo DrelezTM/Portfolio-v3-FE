@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Search, Tag, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Search, Tag, X } from 'lucide-react';
 import PublicLayout from '../components/PublicLayout';
 import Pagination from '../components/dashboard/Pagination';
 import { api } from '../lib/api';
@@ -118,23 +119,32 @@ export default function TagsPage() {
                     <>
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {tags.map((tag) => (
-                                <div
+                                <Link
                                     key={tag.id}
-                                    className="group card-hover glow rounded-xl border border-border bg-card p-6 flex flex-col h-full"
+                                    to={`/tags/${tag.slug}`}
+                                    className="group card-hover glow rounded-xl border border-border bg-card p-6 flex flex-col justify-between h-full"
                                 >
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
-                                            <Tag className="w-4 h-4" />
+                                    <div>
+                                        <div className="flex items-center justify-between mb-4">
+                                            <div className="w-9 h-9 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                                                <Tag className="w-4 h-4" />
+                                            </div>
+                                            <span className="text-xs font-mono text-emerald-500">#{tag.slug}</span>
                                         </div>
-                                        <span className="text-xs font-mono text-emerald-500">#{tag.slug}</span>
+                                        <h2 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
+                                            {tag.name}
+                                        </h2>
+                                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                                            {tag.description || 'No description available.'}
+                                        </p>
                                     </div>
-                                    <h2 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors">
-                                        {tag.name}
-                                    </h2>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
-                                        {tag.description || 'No description available.'}
-                                    </p>
-                                </div>
+                                    <div className="pt-4 border-t border-border/80 mt-auto flex items-center justify-between text-xs">
+                                        <span className="font-mono text-muted-foreground">
+                                            {tag.projects_count ?? 0} projects · {tag.journeys_count ?? 0} journeys
+                                        </span>
+                                        <ArrowRight className="w-3.5 h-3.5 text-primary transition-transform group-hover:translate-x-0.5" />
+                                    </div>
+                                </Link>
                             ))}
                         </div>
 

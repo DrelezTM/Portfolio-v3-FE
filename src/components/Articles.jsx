@@ -113,7 +113,7 @@ export default function Articles() {
                                         {article.category && (
                                             <div className="flex flex-wrap gap-2 mb-3">
                                                 <Link
-                                                    to="/categories"
+                                                    to={`/categories/${article.category.slug}`}
                                                     className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors"
                                                 >
                                                     {article.category.name}

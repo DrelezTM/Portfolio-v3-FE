@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import { api, formatMonthYear } from '../lib/api';
 
@@ -127,12 +128,13 @@ export default function Journey() {
                                             {item.tags?.length > 0 && (
                                                 <div className="flex flex-wrap gap-1.5 mt-4">
                                                     {item.tags.map((tag) => (
-                                                        <span
+                                                        <Link
                                                             key={tag.id}
-                                                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500"
+                                                            to={`/tags/${tag.slug}`}
+                                                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors"
                                                         >
                                                             {tag.name}
-                                                        </span>
+                                                        </Link>
                                                     ))}
                                                 </div>
                                             )}

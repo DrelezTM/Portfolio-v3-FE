@@ -94,7 +94,7 @@ export default function ArticleDetailPage() {
                     <article>
                         {article.category && (
                             <Link
-                                to="/categories"
+                                to={`/categories/${article.category.slug}`}
                                 className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition-colors mb-4"
                             >
                                 {article.category.name}

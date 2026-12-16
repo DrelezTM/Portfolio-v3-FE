@@ -4,7 +4,9 @@ import HomePage from './pages/HomePage';
 import ArticlesPage from './pages/ArticlesPage';
 import ArticleDetailPage from './pages/ArticleDetailPage';
 import CategoriesPage from './pages/CategoriesPage';
+import CategoryDetailPage from './pages/CategoryDetailPage';
 import TagsPage from './pages/TagsPage';
+import TagDetailPage from './pages/TagDetailPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardLayout from './components/dashboard/DashboardLayout';
@@ -42,7 +44,9 @@ function App() {
                     <Route path="/articles" element={<ArticlesPage />} />
                     <Route path="/articles/:slug" element={<ArticleDetailPage />} />
                     <Route path="/categories" element={<CategoriesPage />} />
+                    <Route path="/categories/:slug" element={<CategoryDetailPage />} />
                     <Route path="/tags" element={<TagsPage />} />
+                    <Route path="/tags/:slug" element={<TagDetailPage />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
 
