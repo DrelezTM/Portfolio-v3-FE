@@ -99,11 +99,19 @@ function buildQuery(params = {}) {
 
 export const api = {
   // Public portfolio endpoints
-  getSkills: ({ page = 1, limit = 50 } = {}) => fetchApi(`/skills/groups${buildQuery({ page, limit })}`),
-  getProjects: ({ page = 1, limit = 50 } = {}) => fetchApi(`/projects${buildQuery({ page, limit })}`),
+  getSkills: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/skills/groups${buildQuery({ page, limit, search })}`),
+  getProjects: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/projects${buildQuery({ page, limit, search })}`),
   getJourneys: () => fetchApi('/journeys'),
-  getCertificates: ({ page = 1, limit = 50 } = {}) => fetchApi(`/certificates${buildQuery({ page, limit })}`),
-  getArticles: (limit = 3) => fetchApi(`/articles${buildQuery({ limit })}`),
+  getCertificates: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/certificates${buildQuery({ page, limit, search })}`),
+  getArticles: (params = 3) => {
+    const query = typeof params === 'number' ? { limit: params } : { page: 1, limit: 9, ...params };
+    return fetchApi(`/articles${buildQuery(query)}`);
+  },
+  getArticleBySlug: (slug) => fetchApi(`/articles/${encodeURIComponent(slug)}`),
+  createComment: (payload) => fetchApi('/comments', { method: 'POST', body: payload }),
 
   // Auth endpoints
   login: (payload) => fetchApi('/auth/login', { method: 'POST', body: payload }),
@@ -134,19 +142,22 @@ export const api = {
   deleteCertificate: (id) => fetchApi(`/certificates/${id}`, { method: 'DELETE' }),
 
   // Categories
-  getCategories: ({ page = 1, limit = 50 } = {}) => fetchApi(`/categories${buildQuery({ page, limit })}`),
+  getCategories: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/categories${buildQuery({ page, limit, search })}`),
   createCategory: (payload) => fetchApi('/categories', { method: 'POST', body: payload }),
   updateCategory: (id, payload) => fetchApi(`/categories/${id}`, { method: 'PUT', body: payload }),
   deleteCategory: (id) => fetchApi(`/categories/${id}`, { method: 'DELETE' }),
 
   // Tags
-  getTags: ({ page = 1, limit = 50 } = {}) => fetchApi(`/tags${buildQuery({ page, limit })}`),
+  getTags: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/tags${buildQuery({ page, limit, search })}`),
   createTag: (payload) => fetchApi('/tags', { method: 'POST', body: payload }),
   updateTag: (id, payload) => fetchApi(`/tags/${id}`, { method: 'PUT', body: payload }),
   deleteTag: (id) => fetchApi(`/tags/${id}`, { method: 'DELETE' }),
 
   // Technologies
-  getTechnologies: ({ page = 1, limit = 50 } = {}) => fetchApi(`/technologies${buildQuery({ page, limit })}`),
+  getTechnologies: ({ page = 1, limit = 50, search = '' } = {}) =>
+    fetchApi(`/technologies${buildQuery({ page, limit, search })}`),
   createTechnology: (payload) => fetchApi('/technologies', { method: 'POST', body: payload }),
   updateTechnology: (id, payload) => fetchApi(`/technologies/${id}`, { method: 'PUT', body: payload }),
   deleteTechnology: (id) => fetchApi(`/technologies/${id}`, { method: 'DELETE' }),

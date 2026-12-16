@@ -1,6 +1,11 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './pages/HomePage';
+import ArticlesPage from './pages/ArticlesPage';
+import ArticleDetailPage from './pages/ArticleDetailPage';
+import CategoriesPage from './pages/CategoriesPage';
+import TagsPage from './pages/TagsPage';
+import TechnologiesPage from './pages/TechnologiesPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardLayout from './components/dashboard/DashboardLayout';
@@ -37,6 +42,11 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/articles" element={<ArticlesPage />} />
+                    <Route path="/articles/:slug" element={<ArticleDetailPage />} />
+                    <Route path="/categories" element={<CategoriesPage />} />
+                    <Route path="/tags" element={<TagsPage />} />
+                    <Route path="/technologies" element={<TechnologiesPage />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
 
