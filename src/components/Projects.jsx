@@ -124,14 +124,14 @@ export default function Projects() {
                                                 {project.description}
                                             </p>
                                         )}
-                                        {project.technologies?.length > 0 && (
+                                        {project.tags?.length > 0 && (
                                             <div className="flex flex-wrap gap-2 mb-4">
-                                                {project.technologies.map((tech) => (
+                                                {project.tags.map((tag) => (
                                                     <span
-                                                        key={tech.id}
+                                                        key={tag.id}
                                                         className="px-2 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-500"
                                                     >
-                                                        {tech.name}
+                                                        {tag.name}
                                                     </span>
                                                 ))}
                                             </div>

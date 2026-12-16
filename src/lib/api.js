@@ -155,13 +155,6 @@ export const api = {
   updateTag: (id, payload) => fetchApi(`/tags/${id}`, { method: 'PUT', body: payload }),
   deleteTag: (id) => fetchApi(`/tags/${id}`, { method: 'DELETE' }),
 
-  // Technologies
-  getTechnologies: ({ page = 1, limit = 50, search = '' } = {}) =>
-    fetchApi(`/technologies${buildQuery({ page, limit, search })}`),
-  createTechnology: (payload) => fetchApi('/technologies', { method: 'POST', body: payload }),
-  updateTechnology: (id, payload) => fetchApi(`/technologies/${id}`, { method: 'PUT', body: payload }),
-  deleteTechnology: (id) => fetchApi(`/technologies/${id}`, { method: 'DELETE' }),
-
   // Comments
   getComments: ({ page = 1, limit = 50 } = {}) => fetchApi(`/comments${buildQuery({ page, limit })}`),
   toggleApproveComment: (id) => fetchApi(`/comments/${id}/approve`, { method: 'PATCH' }),

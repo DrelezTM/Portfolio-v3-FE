@@ -5,7 +5,6 @@ import ArticlesPage from './pages/ArticlesPage';
 import ArticleDetailPage from './pages/ArticleDetailPage';
 import CategoriesPage from './pages/CategoriesPage';
 import TagsPage from './pages/TagsPage';
-import TechnologiesPage from './pages/TechnologiesPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardLayout from './components/dashboard/DashboardLayout';
@@ -22,8 +21,6 @@ import CategoryIndex from './pages/dashboard/categories/CategoryIndex';
 import CategoryForm from './pages/dashboard/categories/CategoryForm';
 import TagIndex from './pages/dashboard/tags/TagIndex';
 import TagForm from './pages/dashboard/tags/TagForm';
-import TechnologyIndex from './pages/dashboard/technologies/TechnologyIndex';
-import TechnologyForm from './pages/dashboard/technologies/TechnologyForm';
 import CommentIndex from './pages/dashboard/comments/CommentIndex';
 import SkillIndex from './pages/dashboard/skills/SkillIndex';
 import SkillGroupForm from './pages/dashboard/skills/SkillGroupForm';
@@ -46,7 +43,6 @@ function App() {
                     <Route path="/articles/:slug" element={<ArticleDetailPage />} />
                     <Route path="/categories" element={<CategoriesPage />} />
                     <Route path="/tags" element={<TagsPage />} />
-                    <Route path="/technologies" element={<TechnologiesPage />} />
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/register" element={<RegisterPage />} />
 
@@ -79,10 +75,6 @@ function App() {
                             <Route path="tags" element={<TagIndex />} />
                             <Route path="tags/create" element={<TagForm />} />
                             <Route path="tags/:id/edit" element={<TagForm />} />
-
-                            <Route path="technologies" element={<TechnologyIndex />} />
-                            <Route path="technologies/create" element={<TechnologyForm />} />
-                            <Route path="technologies/:id/edit" element={<TechnologyForm />} />
 
                             <Route path="skills" element={<SkillIndex />} />
                             <Route path="skills/groups/create" element={<SkillGroupForm />} />

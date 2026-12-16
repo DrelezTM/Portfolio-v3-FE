@@ -3,7 +3,6 @@ import { Link, Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
     Award,
     Briefcase,
-    Code2,
     FileText,
     FolderKanban,
     Hash,
@@ -54,7 +53,6 @@ export default function DashboardLayout() {
                   { to: '/dashboard/journeys', label: 'Journeys', icon: Briefcase, adminOnly: true },
                   { to: '/dashboard/certificates', label: 'Certificates', icon: Award, adminOnly: true },
                   { to: '/dashboard/tags', label: 'Tags', icon: Tag, adminOnly: true },
-                  { to: '/dashboard/technologies', label: 'Technologies', icon: Code2, adminOnly: true },
                   { to: '/dashboard/skills', label: 'Skills', icon: Hash, adminOnly: true },
                   { to: '/dashboard/users', label: 'Users', icon: Users, adminOnly: true },
               ]

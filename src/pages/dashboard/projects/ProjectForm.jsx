@@ -13,7 +13,7 @@ export default function ProjectForm() {
     const location = useLocation();
     const initialItem = location.state?.item || null;
 
-    const [technologies, setTechnologies] = useState([]);
+    const [tags, setTags] = useState([]);
     const [loading, setLoading] = useState(true);
     const [form, setForm] = useState({
         name: initialItem?.name || '',
@@ -21,7 +21,7 @@ export default function ProjectForm() {
         github: initialItem?.github || '',
         github2: initialItem?.github2 || '',
         url: initialItem?.url || '',
-        technology_ids: (initialItem?.technologies || []).map((t) => t.id),
+        tag_ids: (initialItem?.tags || []).map((t) => t.id),
     });
     const [thumbnail, setThumbnail] = useState(null);
     const [currentThumbnail, setCurrentThumbnail] = useState(initialItem?.thumbnail || null);
@@ -34,9 +34,9 @@ export default function ProjectForm() {
         async function init() {
             setLoading(true);
             try {
-                const techRes = await api.getTechnologies();
+                const tagsRes = await api.getTags();
                 if (!active) return;
-                setTechnologies(techRes?.technologies?.data || []);
+                setTags(tagsRes?.tags?.data || []);
 
                 if (isEdit && !initialItem) {
                     const res = await fetchApi(`/projects/${id}`);
@@ -49,7 +49,7 @@ export default function ProjectForm() {
                             github: found.github || '',
                             github2: found.github2 || '',
                             url: found.url || '',
-                            technology_ids: (found.technologies || []).map((t) => t.id),
+                            tag_ids: (found.tags || []).map((t) => t.id),
                         });
                         setCurrentThumbnail(found.thumbnail || null);
                     }
@@ -79,7 +79,7 @@ export default function ProjectForm() {
             if (form.github) fd.append('github', form.github);
             if (form.github2) fd.append('github2', form.github2);
             if (form.url) fd.append('url', form.url);
-            form.technology_ids.forEach((techId) => fd.append('technology_ids[]', techId));
+            form.tag_ids.forEach((tagId) => fd.append('tag_ids[]', tagId));
             if (thumbnail) fd.append('thumbnail', thumbnail);
 
             if (isEdit) await api.updateProject(id, fd);
@@ -164,18 +164,18 @@ export default function ProjectForm() {
                                 className={INPUT_CLASS}
                             />
                         </Field>
-                        <Field label="Technologies" error={fieldErrors.technology_ids}>
+                        <Field label="Tags" error={fieldErrors.tag_ids}>
                             <SearchableSelect
                                 multiple
                                 allowClear
-                                options={technologies.map((tech) => ({ value: tech.id, label: tech.name }))}
-                                value={form.technology_ids}
-                                onChange={(vals) => setForm((prev) => ({ ...prev, technology_ids: vals }))}
-                                placeholder="Select technologies..."
-                                searchPlaceholder="Search technologies..."
-                                emptyText="No technologies found."
-                                addTo="/dashboard/technologies/create"
-                                addLabel="Add Technology"
+                                options={tags.map((tag) => ({ value: tag.id, label: tag.name }))}
+                                value={form.tag_ids}
+                                onChange={(vals) => setForm((prev) => ({ ...prev, tag_ids: vals }))}
+                                placeholder="Select tags..."
+                                searchPlaceholder="Search tags..."
+                                emptyText="No tags found."
+                                addTo="/dashboard/tags/create"
+                                addLabel="Add Tag"
                             />
                         </Field>
                         <Field label="Thumbnail" error={fieldErrors.thumbnail}>

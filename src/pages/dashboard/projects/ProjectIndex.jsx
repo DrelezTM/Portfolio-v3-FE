@@ -88,7 +88,7 @@ export default function ProjectIndex() {
                                     {item.description || 'No description'}
                                 </p>
                                 <div className="flex flex-wrap gap-1.5">
-                                    {(item.technologies || []).map((t) => (
+                                    {(item.tags || []).map((t) => (
                                         <span
                                             key={t.id}
                                             className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-500"

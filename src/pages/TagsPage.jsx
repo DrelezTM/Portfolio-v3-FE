@@ -54,9 +54,9 @@ export default function TagsPage() {
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 mb-4">
                             <span className="text-xs font-mono text-emerald-500">Taxonomy — Tags</span>
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">Journey Tags</h1>
+                        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">Tags</h1>
                         <p className="text-sm text-muted-foreground max-w-xl">
-                            Skills, tools, and topics associated with work experiences and educational milestones.
+                            Technologies, tools, and topics associated with projects, work experiences, and educational milestones.
                         </p>
                     </div>
 

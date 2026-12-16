@@ -9,7 +9,6 @@ const LINKS = [
     { to: '/articles', label: 'Articles' },
     { to: '/categories', label: 'Categories' },
     { to: '/tags', label: 'Tags' },
-    { to: '/technologies', label: 'Technologies' },
 ];
 
 export default function PublicLayout({ children }) {
