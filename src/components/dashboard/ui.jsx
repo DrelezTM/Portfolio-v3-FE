@@ -45,8 +45,8 @@ export function TableSkeleton({ rows = 4 }) {
 
 export function FormCard({ title, children }) {
     return (
-        <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm overflow-hidden shadow-sm w-full">
-            <div className="relative flex items-center justify-center px-4 py-3 border-b border-border bg-zinc-200 dark:bg-muted/40">
+        <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-sm shadow-sm w-full">
+            <div className="relative flex items-center justify-center px-4 py-3 border-b border-border bg-zinc-200 dark:bg-muted/40 rounded-t-2xl">
                 <div className="absolute left-4 flex items-center gap-1.5">
                     <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
                     <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />

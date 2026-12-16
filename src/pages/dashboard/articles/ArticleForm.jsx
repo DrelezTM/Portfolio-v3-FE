@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, slugify } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
 import RichTextEditor from '../../../components/dashboard/RichTextEditor';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function ArticleForm() {
     const { id } = useParams();
@@ -145,28 +146,30 @@ export default function ArticleForm() {
                         </Field>
                         <div className="grid sm:grid-cols-2 gap-4">
                             <Field label="Category" error={fieldErrors.category_id}>
-                                <select
+                                <SearchableSelect
+                                    options={categories.map((cat) => ({ value: cat.id, label: cat.name }))}
                                     value={form.category_id}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, category_id: e.target.value }))}
-                                    className={INPUT_CLASS}
-                                >
-                                    <option value="">None</option>
-                                    {categories.map((cat) => (
-                                        <option key={cat.id} value={cat.id}>
-                                            {cat.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                    onChange={(val) => setForm((prev) => ({ ...prev, category_id: val }))}
+                                    placeholder="Select category..."
+                                    searchPlaceholder="Search categories..."
+                                    emptyText="No categories found."
+                                    allowClear
+                                    addTo="/dashboard/categories/create"
+                                    addLabel="Add Category"
+                                />
                             </Field>
                             <Field label="Status" error={fieldErrors.status}>
-                                <select
+                                <SearchableSelect
+                                    options={[
+                                        { value: 'published', label: 'Published' },
+                                        { value: 'draft', label: 'Draft' },
+                                    ]}
                                     value={form.status}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, status: e.target.value }))}
-                                    className={INPUT_CLASS}
-                                >
-                                    <option value="published">Published</option>
-                                    <option value="draft">Draft</option>
-                                </select>
+                                    onChange={(val) => setForm((prev) => ({ ...prev, status: val }))}
+                                    placeholder="Select status..."
+                                    searchPlaceholder="Search status..."
+                                    emptyText="No status found."
+                                />
                             </Field>
                         </div>
                         <Field label="Description" error={fieldErrors.description}>

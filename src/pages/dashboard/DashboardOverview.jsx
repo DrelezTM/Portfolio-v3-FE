@@ -6,6 +6,7 @@ import {
     FileText,
     FolderKanban,
     Hash,
+    Layers,
     MessageSquare,
     RefreshCw,
     Users,
@@ -24,7 +25,7 @@ export default function DashboardOverview() {
         setLoading(true);
         setError('');
         try {
-            const calls = [api.getPosts(), api.getComments()];
+            const calls = [api.getPosts(), api.getCategories(), api.getComments()];
             if (isAdmin) {
                 calls.push(
                     api.getProjects(),
@@ -35,7 +36,7 @@ export default function DashboardOverview() {
                 );
             }
 
-            const [postsRes, commentsRes, projectsRes, journeysRes, certsRes, skillsRes, usersRes] =
+            const [postsRes, categoriesRes, commentsRes, projectsRes, journeysRes, certsRes, skillsRes, usersRes] =
                 await Promise.all(calls);
 
             const journeyCount =
@@ -44,6 +45,7 @@ export default function DashboardOverview() {
 
             setStats({
                 posts: postsRes?.articles?.total ?? postsRes?.articles?.data?.length ?? 0,
+                categories: categoriesRes?.categories?.total ?? categoriesRes?.categories?.data?.length ?? 0,
                 comments: commentsRes?.comments?.total ?? commentsRes?.comments?.data?.length ?? 0,
                 ...(isAdmin
                     ? {
@@ -68,6 +70,7 @@ export default function DashboardOverview() {
 
     const cards = [
         { to: '/dashboard/articles', label: 'Articles', value: stats?.posts ?? 0, icon: FileText },
+        { to: '/dashboard/categories', label: 'Categories', value: stats?.categories ?? 0, icon: Layers },
         { to: '/dashboard/comments', label: 'Comments', value: stats?.comments ?? 0, icon: MessageSquare },
         ...(isAdmin
             ? [

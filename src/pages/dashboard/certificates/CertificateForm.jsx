@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, fetchApi } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function CertificateForm() {
     const { id } = useParams();
@@ -106,14 +107,17 @@ export default function CertificateForm() {
                         </Field>
                         <div className="grid sm:grid-cols-2 gap-4">
                             <Field label="Type" error={fieldErrors.type}>
-                                <select
+                                <SearchableSelect
+                                    options={[
+                                        { value: 'training', label: 'Training' },
+                                        { value: 'competition', label: 'Competition' },
+                                    ]}
                                     value={form.type}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, type: e.target.value }))}
-                                    className={INPUT_CLASS}
-                                >
-                                    <option value="training">Training</option>
-                                    <option value="competition">Competition</option>
-                                </select>
+                                    onChange={(val) => setForm((prev) => ({ ...prev, type: val }))}
+                                    placeholder="Select type..."
+                                    searchPlaceholder="Search type..."
+                                    emptyText="No type found."
+                                />
                             </Field>
                             <Field label="Date" error={fieldErrors.date}>
                                 <input

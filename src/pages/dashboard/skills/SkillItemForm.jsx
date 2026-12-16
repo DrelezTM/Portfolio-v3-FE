@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, fetchApi } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function SkillItemForm() {
     const { id } = useParams();
@@ -108,19 +109,16 @@ export default function SkillItemForm() {
                             </div>
                         )}
                         <Field label="Skill Group" error={fieldErrors.skill_group_id}>
-                            <select
-                                required
+                            <SearchableSelect
+                                options={groups.map((g) => ({ value: g.id, label: g.name }))}
                                 value={form.skill_group_id}
-                                onChange={(e) => setForm((prev) => ({ ...prev, skill_group_id: e.target.value }))}
-                                className={INPUT_CLASS}
-                            >
-                                <option value="">Select group</option>
-                                {groups.map((g) => (
-                                    <option key={g.id} value={g.id}>
-                                        {g.name}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={(val) => setForm((prev) => ({ ...prev, skill_group_id: val }))}
+                                placeholder="Select group..."
+                                searchPlaceholder="Search skill groups..."
+                                emptyText="No skill groups found."
+                                addTo="/dashboard/skills/groups/create"
+                                addLabel="Add Skill Group"
+                            />
                         </Field>
                         <Field label="Skill Name" error={fieldErrors.name}>
                             <input

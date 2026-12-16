@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, fetchApi } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function UserForm() {
     const { id } = useParams();
@@ -142,14 +143,17 @@ export default function UserForm() {
                             </Field>
                         )}
                         <Field label="Role" error={fieldErrors.role}>
-                            <select
+                            <SearchableSelect
+                                options={[
+                                    { value: 'author', label: 'Author' },
+                                    { value: 'admin', label: 'Admin' },
+                                ]}
                                 value={form.role}
-                                onChange={(e) => setForm((prev) => ({ ...prev, role: e.target.value }))}
-                                className={INPUT_CLASS}
-                            >
-                                <option value="author">Author</option>
-                                <option value="admin">Admin</option>
-                            </select>
+                                onChange={(val) => setForm((prev) => ({ ...prev, role: val }))}
+                                placeholder="Select role..."
+                                searchPlaceholder="Search role..."
+                                emptyText="No role found."
+                            />
                         </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">
                             <Link

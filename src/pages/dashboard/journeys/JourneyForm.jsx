@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, fetchApi } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton, TEXTAREA_CLASS } from '../../../components/dashboard/ui';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function JourneyForm() {
     const { id } = useParams();
@@ -67,16 +68,6 @@ export default function JourneyForm() {
         };
     }, [id, isEdit, initialItem]);
 
-    const toggleTag = (tagId) => {
-        setForm((prev) => {
-            const exists = prev.tag_ids.includes(tagId);
-            return {
-                ...prev,
-                tag_ids: exists ? prev.tag_ids.filter((x) => x !== tagId) : [...prev.tag_ids, tagId],
-            };
-        });
-    };
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         setSubmitting(true);
@@ -129,14 +120,17 @@ export default function JourneyForm() {
                         )}
                         <div className="grid sm:grid-cols-2 gap-4">
                             <Field label="Type" error={fieldErrors.type}>
-                                <select
+                                <SearchableSelect
+                                    options={[
+                                        { value: 'experience', label: 'Experience' },
+                                        { value: 'education', label: 'Education' },
+                                    ]}
                                     value={form.type}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, type: e.target.value }))}
-                                    className={INPUT_CLASS}
-                                >
-                                    <option value="experience">Experience</option>
-                                    <option value="education">Education</option>
-                                </select>
+                                    onChange={(val) => setForm((prev) => ({ ...prev, type: val }))}
+                                    placeholder="Select type..."
+                                    searchPlaceholder="Search type..."
+                                    emptyText="No type found."
+                                />
                             </Field>
                             <Field label="Employment Type" error={fieldErrors.employement_type}>
                                 <input
@@ -205,29 +199,20 @@ export default function JourneyForm() {
                                 className={TEXTAREA_CLASS}
                             />
                         </Field>
-                        {tags.length > 0 && (
-                            <Field label="Tags" error={fieldErrors.tag_ids}>
-                                <div className="flex flex-wrap gap-2">
-                                    {tags.map((tag) => {
-                                        const selected = form.tag_ids.includes(tag.id);
-                                        return (
-                                            <button
-                                                key={tag.id}
-                                                type="button"
-                                                onClick={() => toggleTag(tag.id)}
-                                                className={`px-2.5 py-1 rounded text-xs font-mono border transition-colors ${
-                                                    selected
-                                                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-500'
-                                                        : 'border-border bg-background text-muted-foreground hover:text-foreground'
-                                                }`}
-                                            >
-                                                {tag.name}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </Field>
-                        )}
+                        <Field label="Tags" error={fieldErrors.tag_ids}>
+                            <SearchableSelect
+                                multiple
+                                allowClear
+                                options={tags.map((tag) => ({ value: tag.id, label: tag.name }))}
+                                value={form.tag_ids}
+                                onChange={(vals) => setForm((prev) => ({ ...prev, tag_ids: vals }))}
+                                placeholder="Select tags..."
+                                searchPlaceholder="Search tags..."
+                                emptyText="No tags found."
+                                addTo="/dashboard/tags/create"
+                                addLabel="Add Tag"
+                            />
+                        </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">
                             <Link
                                 to="/dashboard/journeys"

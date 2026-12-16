@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { api, fetchApi } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton, TEXTAREA_CLASS } from '../../../components/dashboard/ui';
+import SearchableSelect from '../../../components/dashboard/SearchableSelect';
 
 export default function ProjectForm() {
     const { id } = useParams();
@@ -61,18 +62,6 @@ export default function ProjectForm() {
             active = false;
         };
     }, [id, isEdit, initialItem]);
-
-    const toggleTech = (techId) => {
-        setForm((prev) => {
-            const exists = prev.technology_ids.includes(techId);
-            return {
-                ...prev,
-                technology_ids: exists
-                    ? prev.technology_ids.filter((x) => x !== techId)
-                    : [...prev.technology_ids, techId],
-            };
-        });
-    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -172,29 +161,20 @@ export default function ProjectForm() {
                                 className={INPUT_CLASS}
                             />
                         </Field>
-                        {technologies.length > 0 && (
-                            <Field label="Technologies" error={fieldErrors.technology_ids}>
-                                <div className="flex flex-wrap gap-2">
-                                    {technologies.map((tech) => {
-                                        const selected = form.technology_ids.includes(tech.id);
-                                        return (
-                                            <button
-                                                key={tech.id}
-                                                type="button"
-                                                onClick={() => toggleTech(tech.id)}
-                                                className={`px-2.5 py-1 rounded text-xs font-mono border transition-colors ${
-                                                    selected
-                                                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-500'
-                                                        : 'border-border bg-background text-muted-foreground hover:text-foreground'
-                                                }`}
-                                            >
-                                                {tech.name}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </Field>
-                        )}
+                        <Field label="Technologies" error={fieldErrors.technology_ids}>
+                            <SearchableSelect
+                                multiple
+                                allowClear
+                                options={technologies.map((tech) => ({ value: tech.id, label: tech.name }))}
+                                value={form.technology_ids}
+                                onChange={(vals) => setForm((prev) => ({ ...prev, technology_ids: vals }))}
+                                placeholder="Select technologies..."
+                                searchPlaceholder="Search technologies..."
+                                emptyText="No technologies found."
+                                addTo="/dashboard/technologies/create"
+                                addLabel="Add Technology"
+                            />
+                        </Field>
                         <Field label="Thumbnail" error={fieldErrors.thumbnail}>
                             <input
                                 type="file"
