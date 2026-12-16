@@ -3,12 +3,12 @@ import { api } from '../../../lib/api';
 import TaxonomyIndex from '../../../components/dashboard/TaxonomyIndex';
 
 export default function TagIndex() {
-    const loadList = useCallback(async () => (await api.getTags())?.tags?.data || [], []);
+    const loadPage = useCallback(async (params) => (await api.getTags(params))?.tags, []);
     return (
         <TaxonomyIndex
             label="Tags"
             basePath="/dashboard/tags"
-            loadList={loadList}
+            loadPage={loadPage}
             removeItem={api.deleteTag}
         />
     );

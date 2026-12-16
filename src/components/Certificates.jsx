@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Award, GraduationCap } from 'lucide-react';
+import { Award, ChevronDown, ChevronUp, ExternalLink, GraduationCap } from 'lucide-react';
 import { api, formatMonthYear } from '../lib/api';
 
 const FILTERS = [
@@ -11,6 +11,7 @@ const FILTERS = [
 export default function Certificates() {
     const [certificates, setCertificates] = useState([]);
     const [filter, setFilter] = useState('all');
+    const [showAll, setShowAll] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -63,7 +64,10 @@ export default function Certificates() {
                                 key={item.key}
                                 type="button"
                                 data-filter={item.key}
-                                onClick={() => setFilter(item.key)}
+                                onClick={() => {
+                                    setFilter(item.key);
+                                    setShowAll(false);
+                                }}
                                 className={`cert-filter-btn px-4 py-2 text-xs font-mono rounded-md border transition-all duration-300 ${
                                     isActive
                                         ? 'border-primary bg-primary text-primary-foreground'
@@ -115,8 +119,9 @@ export default function Certificates() {
                 )}
 
                 {!loading && !error && filteredCertificates.length > 0 && (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="certificates-grid">
-                        {filteredCertificates.map((cert) => {
+                    <>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="certificates-grid">
+                            {(showAll ? filteredCertificates : filteredCertificates.slice(0, 6)).map((cert) => {
                             const isCompetition = cert.type === 'competition';
                             return (
                                 <div
@@ -177,7 +182,29 @@ export default function Certificates() {
                                 </div>
                             );
                         })}
-                    </div>
+                        </div>
+
+                        {filteredCertificates.length > 6 && (
+                            <div className="mt-12 flex justify-center">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAll((prev) => !prev)}
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border bg-card hover:bg-accent hover:text-primary text-sm font-medium transition-all duration-300 group shadow-sm"
+                                >
+                                    <span>
+                                        {showAll
+                                            ? 'Show less'
+                                            : `View all certificates (${filteredCertificates.length})`}
+                                    </span>
+                                    {showAll ? (
+                                        <ChevronUp className="w-4 h-4 text-primary" strokeWidth="2" />
+                                    ) : (
+                                        <ChevronDown className="w-4 h-4 text-primary" strokeWidth="2" />
+                                    )}
+                                </button>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
         </section>

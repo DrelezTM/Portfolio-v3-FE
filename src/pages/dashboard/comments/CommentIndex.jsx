@@ -2,33 +2,39 @@ import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, RefreshCw, Trash2, XCircle } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import Pagination from '../../../components/dashboard/Pagination';
+
+const PER_PAGE = 10;
 
 export default function CommentIndex() {
     const [items, setItems] = useState([]);
+    const [meta, setMeta] = useState(null);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const loadItems = useCallback(async () => {
+    const loadItems = useCallback(async (targetPage = page) => {
         setLoading(true);
         setError('');
         try {
-            const res = await api.getComments();
+            const res = await api.getComments({ page: targetPage, limit: PER_PAGE });
             setItems(res?.comments?.data || []);
+            setMeta(res?.comments || null);
         } catch (err) {
             setError(err.message || 'Failed to load comments.');
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [page]);
 
     useEffect(() => {
-        loadItems();
-    }, [loadItems]);
+        loadItems(page);
+    }, [loadItems, page]);
 
     const handleToggleApprove = async (id) => {
         try {
             await api.toggleApproveComment(id);
-            loadItems();
+            loadItems(page);
         } catch (err) {
             setError(err.message || 'Failed to update comment approval.');
         }
@@ -38,7 +44,8 @@ export default function CommentIndex() {
         if (!window.confirm('Are you sure you want to delete this comment?')) return;
         try {
             await api.deleteComment(id);
-            loadItems();
+            if (items.length === 1 && page > 1) setPage((p) => p - 1);
+            else loadItems(page);
         } catch (err) {
             setError(err.message || 'Failed to delete comment.');
         }
@@ -49,7 +56,7 @@ export default function CommentIndex() {
             <PageHeader badge="Dashboard — Comments" title="Manage Comments">
                 <button
                     type="button"
-                    onClick={loadItems}
+                    onClick={() => loadItems(page)}
                     className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -123,6 +130,8 @@ export default function CommentIndex() {
                     ))}
                 </div>
             )}
+
+            {!loading && <Pagination meta={meta} onPageChange={setPage} />}
         </div>
     );
 }

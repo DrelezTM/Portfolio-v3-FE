@@ -3,34 +3,41 @@ import { Link } from 'react-router-dom';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import Pagination from '../../../components/dashboard/Pagination';
+
+const PER_PAGE = 10;
 
 export default function ProjectIndex() {
     const [items, setItems] = useState([]);
+    const [meta, setMeta] = useState(null);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const loadItems = useCallback(async () => {
+    const loadItems = useCallback(async (targetPage = page) => {
         setLoading(true);
         setError('');
         try {
-            const res = await api.getProjects();
+            const res = await api.getProjects({ page: targetPage, limit: PER_PAGE });
             setItems(res?.projects?.data || []);
+            setMeta(res?.projects || null);
         } catch (err) {
             setError(err.message || 'Failed to load projects.');
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [page]);
 
     useEffect(() => {
-        loadItems();
-    }, [loadItems]);
+        loadItems(page);
+    }, [loadItems, page]);
 
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this project?')) return;
         try {
             await api.deleteProject(id);
-            loadItems();
+            if (items.length === 1 && page > 1) setPage((p) => p - 1);
+            else loadItems(page);
         } catch (err) {
             setError(err.message || 'Failed to delete project.');
         }
@@ -41,7 +48,7 @@ export default function ProjectIndex() {
             <PageHeader badge="Dashboard — Projects" title="Manage Projects">
                 <button
                     type="button"
-                    onClick={loadItems}
+                    onClick={() => loadItems(page)}
                     className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -113,6 +120,8 @@ export default function ProjectIndex() {
                     ))}
                 </div>
             )}
+
+            {!loading && <Pagination meta={meta} onPageChange={setPage} />}
         </div>
     );
 }

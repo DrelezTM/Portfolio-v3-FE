@@ -3,12 +3,12 @@ import { api } from '../../../lib/api';
 import TaxonomyIndex from '../../../components/dashboard/TaxonomyIndex';
 
 export default function TechnologyIndex() {
-    const loadList = useCallback(async () => (await api.getTechnologies())?.technologies?.data || [], []);
+    const loadPage = useCallback(async (params) => (await api.getTechnologies(params))?.technologies, []);
     return (
         <TaxonomyIndex
             label="Technologies"
             basePath="/dashboard/technologies"
-            loadList={loadList}
+            loadPage={loadPage}
             removeItem={api.deleteTechnology}
         />
     );

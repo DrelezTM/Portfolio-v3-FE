@@ -2,34 +2,41 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { PageHeader, TableSkeleton } from './ui';
+import Pagination from './Pagination';
 
-export default function TaxonomyIndex({ label, basePath, loadList, removeItem }) {
+const PER_PAGE = 10;
+
+export default function TaxonomyIndex({ label, basePath, loadPage, removeItem }) {
     const [items, setItems] = useState([]);
+    const [meta, setMeta] = useState(null);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const loadItems = useCallback(async () => {
+    const loadItems = useCallback(async (targetPage = page) => {
         setLoading(true);
         setError('');
         try {
-            const list = await loadList();
-            setItems(list);
+            const paginator = await loadPage({ page: targetPage, limit: PER_PAGE });
+            setItems(paginator?.data || []);
+            setMeta(paginator || null);
         } catch (err) {
             setError(err.message || `Failed to load ${label.toLowerCase()}.`);
         } finally {
             setLoading(false);
         }
-    }, [label, loadList]);
+    }, [label, loadPage, page]);
 
     useEffect(() => {
-        loadItems();
-    }, [loadItems]);
+        loadItems(page);
+    }, [loadItems, page]);
 
     const handleDelete = async (id) => {
         if (!window.confirm(`Are you sure you want to delete this item?`)) return;
         try {
             await removeItem(id);
-            loadItems();
+            if (items.length === 1 && page > 1) setPage((p) => p - 1);
+            else loadItems(page);
         } catch (err) {
             setError(err.message || `Failed to delete item.`);
         }
@@ -40,7 +47,7 @@ export default function TaxonomyIndex({ label, basePath, loadList, removeItem })
             <PageHeader badge={`Dashboard — ${label}`} title={`Manage ${label}`}>
                 <button
                     type="button"
-                    onClick={loadItems}
+                    onClick={() => loadItems(page)}
                     className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -105,6 +112,8 @@ export default function TaxonomyIndex({ label, basePath, loadList, removeItem })
                     ))}
                 </div>
             )}
+
+            {!loading && <Pagination meta={meta} onPageChange={setPage} />}
         </div>
     );
 }

@@ -86,13 +86,24 @@ export function slugify(text) {
     .replace(/-+/g, '-');
 }
 
+function buildQuery(params = {}) {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      qs.set(key, String(value));
+    }
+  });
+  const str = qs.toString();
+  return str ? `?${str}` : '';
+}
+
 export const api = {
   // Public portfolio endpoints
-  getSkills: () => fetchApi('/skills/groups?limit=50'),
-  getProjects: () => fetchApi('/projects?limit=50'),
+  getSkills: ({ page = 1, limit = 50 } = {}) => fetchApi(`/skills/groups${buildQuery({ page, limit })}`),
+  getProjects: ({ page = 1, limit = 50 } = {}) => fetchApi(`/projects${buildQuery({ page, limit })}`),
   getJourneys: () => fetchApi('/journeys'),
-  getCertificates: () => fetchApi('/certificates?limit=50'),
-  getArticles: (limit = 3) => fetchApi(`/articles?limit=${limit}`),
+  getCertificates: ({ page = 1, limit = 50 } = {}) => fetchApi(`/certificates${buildQuery({ page, limit })}`),
+  getArticles: (limit = 3) => fetchApi(`/articles${buildQuery({ limit })}`),
 
   // Auth endpoints
   login: (payload) => fetchApi('/auth/login', { method: 'POST', body: payload }),
@@ -101,7 +112,7 @@ export const api = {
   getProfile: () => fetchApi('/profiles'),
 
   // Posts (admin & author)
-  getPosts: (params = '') => fetchApi(`/posts${params ? `?${params}` : '?limit=50'}`),
+  getPosts: ({ page = 1, limit = 50 } = {}) => fetchApi(`/posts${buildQuery({ page, limit })}`),
   createPost: (formData) => fetchApi('/posts', { method: 'POST', body: formData }),
   updatePost: (id, formData) => fetchApi(`/posts/${id}`, { method: 'POST', body: formData }),
   deletePost: (id) => fetchApi(`/posts/${id}`, { method: 'DELETE' }),
@@ -123,25 +134,25 @@ export const api = {
   deleteCertificate: (id) => fetchApi(`/certificates/${id}`, { method: 'DELETE' }),
 
   // Categories
-  getCategories: () => fetchApi('/categories?limit=50'),
+  getCategories: ({ page = 1, limit = 50 } = {}) => fetchApi(`/categories${buildQuery({ page, limit })}`),
   createCategory: (payload) => fetchApi('/categories', { method: 'POST', body: payload }),
   updateCategory: (id, payload) => fetchApi(`/categories/${id}`, { method: 'PUT', body: payload }),
   deleteCategory: (id) => fetchApi(`/categories/${id}`, { method: 'DELETE' }),
 
   // Tags
-  getTags: () => fetchApi('/tags?limit=50'),
+  getTags: ({ page = 1, limit = 50 } = {}) => fetchApi(`/tags${buildQuery({ page, limit })}`),
   createTag: (payload) => fetchApi('/tags', { method: 'POST', body: payload }),
   updateTag: (id, payload) => fetchApi(`/tags/${id}`, { method: 'PUT', body: payload }),
   deleteTag: (id) => fetchApi(`/tags/${id}`, { method: 'DELETE' }),
 
   // Technologies
-  getTechnologies: () => fetchApi('/technologies?limit=50'),
+  getTechnologies: ({ page = 1, limit = 50 } = {}) => fetchApi(`/technologies${buildQuery({ page, limit })}`),
   createTechnology: (payload) => fetchApi('/technologies', { method: 'POST', body: payload }),
   updateTechnology: (id, payload) => fetchApi(`/technologies/${id}`, { method: 'PUT', body: payload }),
   deleteTechnology: (id) => fetchApi(`/technologies/${id}`, { method: 'DELETE' }),
 
   // Comments
-  getComments: () => fetchApi('/comments?limit=50'),
+  getComments: ({ page = 1, limit = 50 } = {}) => fetchApi(`/comments${buildQuery({ page, limit })}`),
   toggleApproveComment: (id) => fetchApi(`/comments/${id}/approve`, { method: 'PATCH' }),
   deleteComment: (id) => fetchApi(`/comments/${id}`, { method: 'DELETE' }),
 
@@ -155,7 +166,7 @@ export const api = {
   deleteSkillItem: (id) => fetchApi(`/skills/items/${id}`, { method: 'DELETE' }),
 
   // Users (admin only)
-  getUsers: () => fetchApi('/users?limit=50'),
+  getUsers: ({ page = 1, limit = 50 } = {}) => fetchApi(`/users${buildQuery({ page, limit })}`),
   createUser: (payload) => fetchApi('/users', { method: 'POST', body: payload }),
   updateUser: (id, payload) => fetchApi(`/users/${id}`, { method: 'PUT', body: payload }),
   deleteUser: (id) => fetchApi(`/users/${id}`, { method: 'DELETE' }),

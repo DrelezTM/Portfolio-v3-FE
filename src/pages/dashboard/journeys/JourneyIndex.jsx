@@ -1,11 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { api, formatMonthYear } from '../../../lib/api';
 import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import Pagination from '../../../components/dashboard/Pagination';
+
+const PER_PAGE = 10;
 
 export default function JourneyIndex() {
     const [items, setItems] = useState([]);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
@@ -30,10 +34,29 @@ export default function JourneyIndex() {
         loadItems();
     }, [loadItems]);
 
+    const { pagedItems, meta } = useMemo(() => {
+        const total = items.length;
+        const lastPage = Math.max(1, Math.ceil(total / PER_PAGE));
+        const safePage = Math.min(page, lastPage);
+        const start = (safePage - 1) * PER_PAGE;
+        const slice = items.slice(start, start + PER_PAGE);
+        return {
+            pagedItems: slice,
+            meta: {
+                current_page: safePage,
+                last_page: lastPage,
+                total,
+                from: total === 0 ? 0 : start + 1,
+                to: start + slice.length,
+            },
+        };
+    }, [items, page]);
+
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this journey?')) return;
         try {
             await api.deleteJourney(id);
+            if (pagedItems.length === 1 && page > 1) setPage((p) => p - 1);
             loadItems();
         } catch (err) {
             setError(err.message || 'Failed to delete journey.');
@@ -74,7 +97,7 @@ export default function JourneyIndex() {
                 </div>
             ) : (
                 <div className="space-y-3">
-                    {items.map((item) => (
+                    {pagedItems.map((item) => (
                         <div
                             key={item.id}
                             className="rounded-xl border border-border bg-card/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-primary/30 transition-colors"
@@ -113,6 +136,8 @@ export default function JourneyIndex() {
                     ))}
                 </div>
             )}
+
+            {!loading && <Pagination meta={meta} onPageChange={setPage} />}
         </div>
     );
 }

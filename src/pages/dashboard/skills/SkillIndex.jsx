@@ -3,34 +3,41 @@ import { Link } from 'react-router-dom';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { api, getMediaUrl } from '../../../lib/api';
 import { PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
+import Pagination from '../../../components/dashboard/Pagination';
+
+const PER_PAGE = 10;
 
 export default function SkillIndex() {
     const [groups, setGroups] = useState([]);
+    const [meta, setMeta] = useState(null);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    const loadItems = useCallback(async () => {
+    const loadItems = useCallback(async (targetPage = page) => {
         setLoading(true);
         setError('');
         try {
-            const res = await api.getSkills();
+            const res = await api.getSkills({ page: targetPage, limit: PER_PAGE });
             setGroups(res?.skills?.data || []);
+            setMeta(res?.skills || null);
         } catch (err) {
             setError(err.message || 'Failed to load skills.');
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [page]);
 
     useEffect(() => {
-        loadItems();
-    }, [loadItems]);
+        loadItems(page);
+    }, [loadItems, page]);
 
     const handleDeleteGroup = async (id) => {
         if (!window.confirm('Delete this skill group and all its items?')) return;
         try {
             await api.deleteSkillGroup(id);
-            loadItems();
+            if (groups.length === 1 && page > 1) setPage((p) => p - 1);
+            else loadItems(page);
         } catch (err) {
             setError(err.message || 'Failed to delete skill group.');
         }
@@ -40,7 +47,7 @@ export default function SkillIndex() {
         if (!window.confirm('Delete this skill item?')) return;
         try {
             await api.deleteSkillItem(id);
-            loadItems();
+            loadItems(page);
         } catch (err) {
             setError(err.message || 'Failed to delete skill item.');
         }
@@ -51,7 +58,7 @@ export default function SkillIndex() {
             <PageHeader badge="Dashboard — Skills" title="Manage Skills">
                 <button
                     type="button"
-                    onClick={loadItems}
+                    onClick={() => loadItems(page)}
                     className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                 >
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -165,6 +172,8 @@ export default function SkillIndex() {
                     ))}
                 </div>
             )}
+
+            {!loading && <Pagination meta={meta} onPageChange={setPage} />}
         </div>
     );
 }

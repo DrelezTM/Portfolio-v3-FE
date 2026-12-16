@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { api, getMediaUrl } from '../lib/api';
 
 function GithubIcon() {
@@ -12,6 +12,7 @@ function GithubIcon() {
 
 export default function Projects() {
     const [projects, setProjects] = useState([]);
+    const [showAll, setShowAll] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -92,8 +93,9 @@ export default function Projects() {
                 )}
 
                 {!loading && !error && projects.length > 0 && (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {projects.map((project) => {
+                    <>
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {(showAll ? projects : projects.slice(0, 3)).map((project) => {
                             const hasDualGithub = Boolean(project.github && project.github2);
                             const thumbnailUrl = getMediaUrl(project.thumbnail) || '/assets/dummy/screen.webp';
 
@@ -177,7 +179,29 @@ export default function Projects() {
                                 </div>
                             );
                         })}
-                    </div>
+                        </div>
+
+                        {projects.length > 3 && (
+                            <div className="mt-12 flex justify-center">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAll((prev) => !prev)}
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border bg-card hover:bg-accent hover:text-primary text-sm font-medium transition-all duration-300 group shadow-sm"
+                                >
+                                    <span>
+                                        {showAll
+                                            ? 'Show less'
+                                            : `View all projects (${projects.length})`}
+                                    </span>
+                                    {showAll ? (
+                                        <ChevronUp className="w-4 h-4 text-primary" strokeWidth="2" />
+                                    ) : (
+                                        <ChevronDown className="w-4 h-4 text-primary" strokeWidth="2" />
+                                    )}
+                                </button>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
         </section>
