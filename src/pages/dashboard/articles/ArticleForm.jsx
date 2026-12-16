@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import { api, slugify } from '../../../lib/api';
+import { api, getMediaUrl, slugify } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
 import RichTextEditor from '../../../components/dashboard/RichTextEditor';
 import SearchableSelect from '../../../components/dashboard/SearchableSelect';
+import FileDropzone from '../../../components/dashboard/FileDropzone';
 
 export default function ArticleForm() {
     const { id } = useParams();
@@ -24,6 +25,7 @@ export default function ArticleForm() {
         status: initialItem?.status || 'published',
     });
     const [thumbnail, setThumbnail] = useState(null);
+    const [currentThumbnail, setCurrentThumbnail] = useState(initialItem?.thumbnail || null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
     const [fieldErrors, setFieldErrors] = useState({});
@@ -52,6 +54,7 @@ export default function ArticleForm() {
                             category_id: found.category_id || '',
                             status: found.status || 'published',
                         });
+                        setCurrentThumbnail(found.thumbnail || null);
                     }
                 }
             } catch (err) {
@@ -187,12 +190,13 @@ export default function ArticleForm() {
                                 placeholder="Write your article content..."
                             />
                         </Field>
-                        <Field label="Thumbnail" error={fieldErrors.thumbnail} hint="jpg, jpeg, png, webp (max 2MB)">
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) => setThumbnail(e.target.files?.[0] || null)}
-                                className="text-xs font-mono text-muted-foreground"
+                        <Field label="Thumbnail" error={fieldErrors.thumbnail}>
+                            <FileDropzone
+                                value={thumbnail}
+                                onChange={setThumbnail}
+                                currentUrl={getMediaUrl(currentThumbnail)}
+                                accept="image/jpeg,image/png,image/webp"
+                                hint="JPG, JPEG, PNG, WEBP (max 2MB) — click or drag & drop"
                             />
                         </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">

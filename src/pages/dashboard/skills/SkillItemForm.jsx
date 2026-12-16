@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import { api, fetchApi } from '../../../lib/api';
+import { api, fetchApi, getMediaUrl } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton } from '../../../components/dashboard/ui';
 import SearchableSelect from '../../../components/dashboard/SearchableSelect';
+import FileDropzone from '../../../components/dashboard/FileDropzone';
 
 export default function SkillItemForm() {
     const { id } = useParams();
@@ -19,6 +20,7 @@ export default function SkillItemForm() {
         name: initialItem?.name || '',
     });
     const [icon, setIcon] = useState(null);
+    const [currentIcon, setCurrentIcon] = useState(initialItem?.icon || null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
     const [fieldErrors, setFieldErrors] = useState({});
@@ -42,6 +44,7 @@ export default function SkillItemForm() {
                             skill_group_id: found.skill_group_id || '',
                             name: found.name || '',
                         });
+                        setCurrentIcon(found.icon || null);
                     }
                 } else if (!isEdit && list[0]) {
                     setForm((prev) => ({
@@ -129,17 +132,15 @@ export default function SkillItemForm() {
                                 className={INPUT_CLASS}
                             />
                         </Field>
-                        <Field
-                            label="SVG Icon"
-                            error={fieldErrors.icon}
-                            hint={isEdit ? 'Optional .svg file' : 'Required .svg file (max 2MB)'}
-                        >
-                            <input
-                                type="file"
+                        <Field label="SVG Icon" error={fieldErrors.icon}>
+                            <FileDropzone
+                                value={icon}
+                                onChange={setIcon}
+                                currentUrl={getMediaUrl(currentIcon)}
                                 accept=".svg,image/svg+xml"
                                 required={!isEdit}
-                                onChange={(e) => setIcon(e.target.files?.[0] || null)}
-                                className="text-xs font-mono text-muted-foreground"
+                                isIcon
+                                hint={isEdit ? 'Optional .svg file (max 2MB) — click or drag & drop' : 'Required .svg file (max 2MB) — click or drag & drop'}
                             />
                         </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">

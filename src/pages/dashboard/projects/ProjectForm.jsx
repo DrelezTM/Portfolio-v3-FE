@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
-import { api, fetchApi } from '../../../lib/api';
+import { api, fetchApi, getMediaUrl } from '../../../lib/api';
 import { Field, FormCard, INPUT_CLASS, PageHeader, TableSkeleton, TEXTAREA_CLASS } from '../../../components/dashboard/ui';
 import SearchableSelect from '../../../components/dashboard/SearchableSelect';
+import FileDropzone from '../../../components/dashboard/FileDropzone';
 
 export default function ProjectForm() {
     const { id } = useParams();
@@ -23,6 +24,7 @@ export default function ProjectForm() {
         technology_ids: (initialItem?.technologies || []).map((t) => t.id),
     });
     const [thumbnail, setThumbnail] = useState(null);
+    const [currentThumbnail, setCurrentThumbnail] = useState(initialItem?.thumbnail || null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
     const [fieldErrors, setFieldErrors] = useState({});
@@ -49,6 +51,7 @@ export default function ProjectForm() {
                             url: found.url || '',
                             technology_ids: (found.technologies || []).map((t) => t.id),
                         });
+                        setCurrentThumbnail(found.thumbnail || null);
                     }
                 }
             } catch (err) {
@@ -176,11 +179,12 @@ export default function ProjectForm() {
                             />
                         </Field>
                         <Field label="Thumbnail" error={fieldErrors.thumbnail}>
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={(e) => setThumbnail(e.target.files?.[0] || null)}
-                                className="text-xs font-mono text-muted-foreground"
+                            <FileDropzone
+                                value={thumbnail}
+                                onChange={setThumbnail}
+                                currentUrl={getMediaUrl(currentThumbnail)}
+                                accept="image/jpeg,image/png,image/gif,image/svg+xml"
+                                hint="JPEG, PNG, JPG, GIF, SVG (max 2MB) — click or drag & drop"
                             />
                         </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">
