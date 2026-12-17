@@ -126,6 +126,32 @@ export default function RichTextEditor({ value = '', onChange, placeholder = 'Wr
         editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
     };
 
+    const toggleCodeBlock = () => {
+        if (editor.isActive('codeBlock')) {
+            editor.chain().focus().toggleCodeBlock().run();
+            return;
+        }
+
+        const { from, to, empty } = editor.state.selection;
+        if (!empty) {
+            const text = editor.state.doc.textBetween(from, to, '\n');
+            if (text.includes('\n')) {
+                editor
+                    .chain()
+                    .focus()
+                    .deleteRange({ from, to })
+                    .insertContent({
+                        type: 'codeBlock',
+                        content: [{ type: 'text', text }],
+                    })
+                    .run();
+                return;
+            }
+        }
+
+        editor.chain().focus().toggleCodeBlock().run();
+    };
+
     const handleImageUpload = async (e) => {
         const file = e.target.files?.[0];
         e.target.value = '';
@@ -238,7 +264,7 @@ export default function RichTextEditor({ value = '', onChange, placeholder = 'Wr
                 <ToolbarButton
                     title="Code Block"
                     active={editor.isActive('codeBlock')}
-                    onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+                    onClick={toggleCodeBlock}
                 >
                     <CodeSquare className="w-4 h-4" />
                 </ToolbarButton>

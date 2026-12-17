@@ -11,7 +11,7 @@ const LINKS = [
     { to: '/tags', label: 'Tags' },
 ];
 
-export default function PublicLayout({ children }) {
+export default function PublicLayout({ children, noPadding = false }) {
     const { isDark, toggleTheme } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -96,7 +96,7 @@ export default function PublicLayout({ children }) {
                 </div>
             </nav>
 
-            <main className="relative z-10 flex-1 pt-28 pb-24">{children}</main>
+            <main className={`relative z-10 flex-1 ${noPadding ? '' : 'pt-28 pb-24'}`}>{children}</main>
 
             <Footer />
         </div>

@@ -1,0 +1,133 @@
+import { useEffect, useRef } from 'react';
+import { common, createLowlight } from 'lowlight';
+
+const lowlight = createLowlight(common);
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function hastToHtml(node) {
+    if (!node) return '';
+    if (node.type === 'text') return escapeHtml(node.value);
+    if (node.type === 'root') return (node.children || []).map(hastToHtml).join('');
+    if (node.type === 'element') {
+        const cls = Array.isArray(node.properties?.className)
+            ? ` class="${node.properties.className.join(' ')}"`
+            : '';
+        const children = (node.children || []).map(hastToHtml).join('');
+        return `<${node.tagName}${cls}>${children}</${node.tagName}>`;
+    }
+    return '';
+}
+
+function highlightCode(code, language) {
+    try {
+        if (language && lowlight.registered(language)) {
+            return {
+                html: hastToHtml(lowlight.highlight(language, code)),
+                lang: language,
+            };
+        }
+        const auto = lowlight.highlightAuto(code);
+        return {
+            html: hastToHtml(auto),
+            lang: language || auto.data?.language || 'code',
+        };
+    } catch {
+        return {
+            html: escapeHtml(code),
+            lang: language || 'code',
+        };
+    }
+}
+
+export default function ArticleContent({ content = '' }) {
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const root = containerRef.current;
+        if (!root) return;
+
+        root.innerHTML = content || '';
+
+        const preNodes = Array.from(root.querySelectorAll('pre'));
+        preNodes.forEach((pre) => {
+            const codeEl = pre.querySelector('code') || pre;
+            const rawCode = (codeEl.textContent || '').replace(/\n$/, '');
+            const langMatch = (codeEl.className || '').match(/language-([a-zA-Z0-9_-]+)/);
+            const detectedLang = langMatch ? langMatch[1] : '';
+
+            const { html: highlightedHtml, lang } = highlightCode(rawCode, detectedLang);
+            const lineCount = Math.max(1, rawCode.split('\n').length);
+
+            const wrapper = document.createElement('div');
+            wrapper.className =
+                'tiptap-codeblock-wrapper my-6 rounded-lg border border-[#232323] bg-[#0d0d0d] overflow-hidden';
+
+            const header = document.createElement('div');
+            header.className =
+                'flex items-center justify-between px-3 py-1.5 bg-[#161616] border-b border-[#232323] select-none';
+            header.innerHTML = `
+                <div class="flex items-center gap-1.5">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono text-zinc-400 uppercase">${escapeHtml(lang)}</span>
+                    <button type="button" class="copy-code-btn px-2 py-0.5 rounded border border-[#2c2c2c] bg-[#0d0d0d] text-[11px] font-mono text-zinc-300 hover:text-white hover:border-emerald-500/60 transition-colors">Copy</button>
+                </div>
+            `;
+
+            const copyBtn = header.querySelector('.copy-code-btn');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(rawCode);
+                        copyBtn.textContent = 'Copied!';
+                        setTimeout(() => {
+                            copyBtn.textContent = 'Copy';
+                        }, 1500);
+                    } catch {
+                        // Ignore clipboard errors
+                    }
+                });
+            }
+
+            const body = document.createElement('div');
+            body.className = 'flex overflow-x-auto';
+
+            const gutter = document.createElement('div');
+            gutter.setAttribute('aria-hidden', 'true');
+            gutter.className =
+                'select-none shrink-0 py-3.5 pl-3.5 pr-3 text-right font-mono text-[13px] leading-6 text-zinc-500 border-r border-[#232323] bg-[#141414]';
+            gutter.innerHTML = Array.from({ length: lineCount }, (_, idx) => `<div>${idx + 1}</div>`).join('');
+
+            const newPre = document.createElement('pre');
+            newPre.className =
+                'tiptap-codeblock-pre flex-1 m-0 p-3.5 font-mono text-[13px] leading-6 text-[#e5e5e5] bg-transparent overflow-x-auto';
+            const newCode = document.createElement('code');
+            newCode.innerHTML = highlightedHtml;
+            newPre.appendChild(newCode);
+
+            body.appendChild(gutter);
+            body.appendChild(newPre);
+            wrapper.appendChild(header);
+            wrapper.appendChild(body);
+
+            pre.replaceWith(wrapper);
+        });
+    }, [content]);
+
+    return (
+        <div
+            ref={containerRef}
+            className="tiptap-editor article-prose text-sm md:text-base text-foreground pb-14 border-b border-border"
+        />
+    );
+}
