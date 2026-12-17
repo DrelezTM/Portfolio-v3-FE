@@ -176,7 +176,7 @@ export default function ArticleDetailPage() {
                                     </div>
                                 )}
 
-                                <form onSubmit={handleCommentSubmit} className="space-y-4 max-w-2xl">
+                                <form onSubmit={handleCommentSubmit} className="space-y-4 w-full">
                                     <h3 className="font-mono text-xs uppercase tracking-wider text-emerald-500">
                                         Leave a comment
                                     </h3>
