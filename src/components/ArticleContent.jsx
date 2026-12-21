@@ -67,11 +67,11 @@ export default function ArticleContent({ content = '' }) {
 
             const wrapper = document.createElement('div');
             wrapper.className =
-                'tiptap-codeblock-wrapper my-6 rounded-lg border border-[#232323] bg-[#0d0d0d] overflow-hidden';
+                'tiptap-codeblock-wrapper my-6 rounded-lg border border-border dark:border-[#232323] bg-zinc-50 dark:bg-[#0d0d0d] overflow-hidden';
 
             const header = document.createElement('div');
             header.className =
-                'flex items-center justify-between px-3 py-1.5 bg-[#161616] border-b border-[#232323] select-none';
+                'flex items-center justify-between px-3 py-1.5 bg-zinc-100 dark:bg-[#161616] border-b border-border dark:border-[#232323] select-none';
             header.innerHTML = `
                 <div class="flex items-center gap-1.5">
                     <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
@@ -79,8 +79,8 @@ export default function ArticleContent({ content = '' }) {
                     <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-mono text-zinc-400 uppercase">${escapeHtml(lang)}</span>
-                    <button type="button" class="copy-code-btn px-2 py-0.5 rounded border border-[#2c2c2c] bg-[#0d0d0d] text-[11px] font-mono text-zinc-300 hover:text-white hover:border-emerald-500/60 transition-colors">Copy</button>
+                    <span class="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 uppercase">${escapeHtml(lang)}</span>
+                    <button type="button" class="copy-code-btn px-2 py-0.5 rounded border border-border dark:border-[#2c2c2c] bg-white dark:bg-[#0d0d0d] text-[11px] font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:border-emerald-500/60 transition-colors">Copy</button>
                 </div>
             `;
 
@@ -105,12 +105,12 @@ export default function ArticleContent({ content = '' }) {
             const gutter = document.createElement('div');
             gutter.setAttribute('aria-hidden', 'true');
             gutter.className =
-                'select-none shrink-0 py-3.5 pl-3.5 pr-3 text-right font-mono text-[13px] leading-6 text-zinc-500 border-r border-[#232323] bg-[#141414]';
+                'select-none shrink-0 py-3.5 pl-3.5 pr-3 text-right font-mono text-[13px] leading-6 text-zinc-400 dark:text-zinc-500 border-r border-border dark:border-[#232323] bg-zinc-100/80 dark:bg-[#141414]';
             gutter.innerHTML = Array.from({ length: lineCount }, (_, idx) => `<div>${idx + 1}</div>`).join('');
 
             const newPre = document.createElement('pre');
             newPre.className =
-                'tiptap-codeblock-pre flex-1 m-0 p-3.5 font-mono text-[13px] leading-6 text-[#e5e5e5] bg-transparent overflow-x-auto';
+                'tiptap-codeblock-pre flex-1 m-0 p-3.5 font-mono text-[13px] leading-6 text-zinc-800 dark:text-[#e5e5e5] bg-transparent overflow-x-auto';
             const newCode = document.createElement('code');
             newCode.innerHTML = highlightedHtml;
             newPre.appendChild(newCode);

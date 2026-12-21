@@ -421,12 +421,17 @@
 
   .tiptap-editor pre {
     font-family: 'JetBrains Mono', monospace;
-    background: #0d0d0d;
-    color: #e5e5e5;
+    background: #fafafa;
+    color: #27272a;
     padding: 0.875rem 1rem;
     border-radius: 0.5rem;
     overflow-x: auto;
     margin: 0.75rem 0;
+  }
+
+  .dark .tiptap-editor pre {
+    background: #0d0d0d;
+    color: #e5e5e5;
   }
 
   .tiptap-editor .tiptap-codeblock-pre {
@@ -437,10 +442,14 @@
     line-height: 1.5rem;
   }
 
-  /* Syntax highlighting (highlight.js / lowlight dark theme) */
+  .dark .tiptap-editor .tiptap-codeblock-pre {
+    background: transparent;
+  }
+
+  /* Syntax highlighting (highlight.js / lowlight light + dark themes) */
   .tiptap-editor .hljs-comment,
   .tiptap-editor .hljs-quote {
-    color: #6a737d;
+    color: #6b7280;
     font-style: italic;
   }
 
@@ -448,27 +457,27 @@
   .tiptap-editor .hljs-selector-tag,
   .tiptap-editor .hljs-subst,
   .tiptap-editor .hljs-meta {
-    color: #f472b6;
+    color: #db2777;
   }
 
   .tiptap-editor .hljs-string,
   .tiptap-editor .hljs-doctag,
   .tiptap-editor .hljs-regexp,
   .tiptap-editor .hljs-addition {
-    color: #34d399;
+    color: #059669;
   }
 
   .tiptap-editor .hljs-number,
   .tiptap-editor .hljs-literal,
   .tiptap-editor .hljs-boolean {
-    color: #fb923c;
+    color: #ea580c;
   }
 
   .tiptap-editor .hljs-title,
   .tiptap-editor .hljs-title.function_,
   .tiptap-editor .hljs-section,
   .tiptap-editor .hljs-selector-id {
-    color: #60a5fa;
+    color: #2563eb;
   }
 
   .tiptap-editor .hljs-type,
@@ -476,7 +485,7 @@
   .tiptap-editor .hljs-built_in,
   .tiptap-editor .hljs-attr,
   .tiptap-editor .hljs-attribute {
-    color: #facc15;
+    color: #b45309;
   }
 
   .tiptap-editor .hljs-variable,
@@ -484,12 +493,66 @@
   .tiptap-editor .hljs-tag,
   .tiptap-editor .hljs-name,
   .tiptap-editor .hljs-deletion {
-    color: #f87171;
+    color: #dc2626;
   }
 
   .tiptap-editor .hljs-symbol,
   .tiptap-editor .hljs-bullet,
   .tiptap-editor .hljs-link {
+    color: #0284c7;
+  }
+
+  .dark .tiptap-editor .hljs-comment,
+  .dark .tiptap-editor .hljs-quote {
+    color: #6a737d;
+  }
+
+  .dark .tiptap-editor .hljs-keyword,
+  .dark .tiptap-editor .hljs-selector-tag,
+  .dark .tiptap-editor .hljs-subst,
+  .dark .tiptap-editor .hljs-meta {
+    color: #f472b6;
+  }
+
+  .dark .tiptap-editor .hljs-string,
+  .dark .tiptap-editor .hljs-doctag,
+  .dark .tiptap-editor .hljs-regexp,
+  .dark .tiptap-editor .hljs-addition {
+    color: #34d399;
+  }
+
+  .dark .tiptap-editor .hljs-number,
+  .dark .tiptap-editor .hljs-literal,
+  .dark .tiptap-editor .hljs-boolean {
+    color: #fb923c;
+  }
+
+  .dark .tiptap-editor .hljs-title,
+  .dark .tiptap-editor .hljs-title.function_,
+  .dark .tiptap-editor .hljs-section,
+  .dark .tiptap-editor .hljs-selector-id {
+    color: #60a5fa;
+  }
+
+  .dark .tiptap-editor .hljs-type,
+  .dark .tiptap-editor .hljs-title.class_,
+  .dark .tiptap-editor .hljs-built_in,
+  .dark .tiptap-editor .hljs-attr,
+  .dark .tiptap-editor .hljs-attribute {
+    color: #facc15;
+  }
+
+  .dark .tiptap-editor .hljs-variable,
+  .dark .tiptap-editor .hljs-template-variable,
+  .dark .tiptap-editor .hljs-tag,
+  .dark .tiptap-editor .hljs-name,
+  .dark .tiptap-editor .hljs-deletion {
+    color: #f87171;
+  }
+
+  .dark .tiptap-editor .hljs-symbol,
+  .dark .tiptap-editor .hljs-bullet,
+  .dark .tiptap-editor .hljs-link {
     color: #38bdf8;
   }
 
