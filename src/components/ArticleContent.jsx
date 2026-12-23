@@ -1,7 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { common, createLowlight } from 'lowlight';
 
-const lowlight = createLowlight(common);
+let lowlightPromise = null;
+function getLowlight() {
+    if (!lowlightPromise) {
+        lowlightPromise = import('lowlight').then(({ common, createLowlight }) =>
+            createLowlight(common),
+        );
+    }
+    return lowlightPromise;
+}
 
 function escapeHtml(str) {
     return String(str)
@@ -25,7 +32,7 @@ function hastToHtml(node) {
     return '';
 }
 
-function highlightCode(code, language) {
+function highlightCode(lowlight, code, language) {
     try {
         if (language && lowlight.registered(language)) {
             return {
@@ -53,16 +60,22 @@ export default function ArticleContent({ content = '' }) {
         const root = containerRef.current;
         if (!root) return;
 
+        let cancelled = false;
         root.innerHTML = content || '';
 
         const preNodes = Array.from(root.querySelectorAll('pre'));
-        preNodes.forEach((pre) => {
-            const codeEl = pre.querySelector('code') || pre;
-            const rawCode = (codeEl.textContent || '').replace(/\n$/, '');
-            const langMatch = (codeEl.className || '').match(/language-([a-zA-Z0-9_-]+)/);
-            const detectedLang = langMatch ? langMatch[1] : '';
+        if (preNodes.length === 0) return;
 
-            const { html: highlightedHtml, lang } = highlightCode(rawCode, detectedLang);
+        getLowlight().then((lowlight) => {
+            if (cancelled) return;
+
+            preNodes.forEach((pre) => {
+                const codeEl = pre.querySelector('code') || pre;
+                const rawCode = (codeEl.textContent || '').replace(/\n$/, '');
+                const langMatch = (codeEl.className || '').match(/language-([a-zA-Z0-9_-]+)/);
+                const detectedLang = langMatch ? langMatch[1] : '';
+
+                const { html: highlightedHtml, lang } = highlightCode(lowlight, rawCode, detectedLang);
             const lineCount = Math.max(1, rawCode.split('\n').length);
 
             const wrapper = document.createElement('div');
@@ -115,13 +128,18 @@ export default function ArticleContent({ content = '' }) {
             newCode.innerHTML = highlightedHtml;
             newPre.appendChild(newCode);
 
-            body.appendChild(gutter);
-            body.appendChild(newPre);
-            wrapper.appendChild(header);
-            wrapper.appendChild(body);
+                body.appendChild(gutter);
+                body.appendChild(newPre);
+                wrapper.appendChild(header);
+                wrapper.appendChild(body);
 
-            pre.replaceWith(wrapper);
+                pre.replaceWith(wrapper);
+            });
         });
+
+        return () => {
+            cancelled = true;
+        };
     }, [content]);
 
     return (

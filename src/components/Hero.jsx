@@ -68,8 +68,11 @@ export default function Hero() {
                                     {/* Profile picture */}
                                     <img
                                         ref={imgRef}
-                                        src="./assets/full.webp"
+                                        src="/assets/full.webp"
                                         alt="Yazid Yusuf"
+                                        fetchPriority="high"
+                                        loading="eager"
+                                        decoding="sync"
                                         onLoad={() => setImageLoaded(true)}
                                         onError={() => setImageLoaded(true)}
                                         className={`w-full h-full object-cover hover:grayscale-0 transition-all duration-500 ${

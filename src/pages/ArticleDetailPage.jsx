@@ -90,6 +90,9 @@ export default function ArticleDetailPage() {
                             <img
                                 src={getMediaUrl(article.thumbnail) || '/assets/dummy/thumbnail.webp'}
                                 alt={article.title}
+                                fetchPriority="high"
+                                loading="eager"
+                                decoding="sync"
                                 onError={(e) => {
                                     e.currentTarget.onerror = null;
                                     e.currentTarget.src = '/assets/dummy/thumbnail.webp';

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Yazid Yusuf Portfolio",
+    "identifier": "did:web:www.yazidyusuf.my.id"
+  },
+  "entries": []
+}
