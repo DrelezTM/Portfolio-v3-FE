@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { PageHeader, TableSkeleton } from './ui';
 import Pagination from './Pagination';
 
 const PER_PAGE = 10;
 
 export default function TaxonomyIndex({ label, basePath, loadPage, removeItem }) {
+    const { isAdmin } = useAuth();
     const [items, setItems] = useState([]);
     const [meta, setMeta] = useState(null);
     const [page, setPage] = useState(1);
@@ -90,24 +92,26 @@ export default function TaxonomyIndex({ label, basePath, loadPage, removeItem })
                                     <p className="text-xs text-muted-foreground">{item.description}</p>
                                 )}
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                                <Link
-                                    to={`${basePath}/${item.id}/edit`}
-                                    state={{ item }}
-                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                                    aria-label="Edit"
-                                >
-                                    <Pencil className="w-3.5 h-3.5" />
-                                </Link>
-                                <button
-                                    type="button"
-                                    onClick={() => handleDelete(item.id)}
-                                    className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-red-500 hover:border-red-500/40 transition-colors"
-                                    aria-label="Delete"
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                            </div>
+                            {isAdmin && (
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                    <Link
+                                        to={`${basePath}/${item.id}/edit`}
+                                        state={{ item }}
+                                        className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                        aria-label="Edit"
+                                    >
+                                        <Pencil className="w-3.5 h-3.5" />
+                                    </Link>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDelete(item.id)}
+                                        className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-border bg-background text-muted-foreground hover:text-red-500 hover:border-red-500/40 transition-colors"
+                                        aria-label="Delete"
+                                    >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

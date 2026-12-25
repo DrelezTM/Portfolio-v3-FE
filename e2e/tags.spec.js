@@ -17,16 +17,23 @@ test.describe('Tags Feature', () => {
     await expect(page.getByText('Fullstack Web Developer Intern')).toBeVisible();
   });
 
-  test('dashboard tags index, create, and edit', async ({ page }) => {
+  test('dashboard tags index and create for author, edit restricted to admin', async ({ page }) => {
     await setupMockApi(page, { role: 'author' });
     await seedAuthSession(page, 'author');
 
     await page.goto('/dashboard/tags');
     await expect(page.getByRole('heading', { name: 'Manage Tags' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Edit' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Delete' })).toHaveCount(0);
 
     await page.goto('/dashboard/tags/create');
     await expect(page.getByRole('heading', { name: 'Create Tag' })).toBeVisible();
 
+    await page.goto('/dashboard/tags/1/edit');
+    await expect(page).toHaveURL(/\/dashboard$/);
+
+    await setupMockApi(page, { role: 'admin' });
+    await seedAuthSession(page, 'admin');
     await page.goto('/dashboard/tags/1/edit');
     await expect(page.getByRole('heading', { name: 'Edit Tag' })).toBeVisible();
   });

@@ -68,15 +68,16 @@ function App() {
 
                             <Route path="categories" element={<CategoryIndex />} />
                             <Route path="categories/create" element={<CategoryForm />} />
-                            <Route path="categories/:id/edit" element={<CategoryForm />} />
 
                             <Route path="tags" element={<TagIndex />} />
                             <Route path="tags/create" element={<TagForm />} />
-                            <Route path="tags/:id/edit" element={<TagForm />} />
 
                             <Route path="comments" element={<CommentIndex />} />
 
                             <Route element={<AdminRoute />}>
+                                <Route path="categories/:id/edit" element={<CategoryForm />} />
+                                <Route path="tags/:id/edit" element={<TagForm />} />
+
                                 <Route path="projects" element={<ProjectIndex />} />
                                 <Route path="projects/create" element={<ProjectForm />} />
                                 <Route path="projects/:id/edit" element={<ProjectForm />} />
