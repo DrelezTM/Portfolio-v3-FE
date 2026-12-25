@@ -233,15 +233,6 @@ export async function setupMockApi(page, { role = 'admin' } = {}) {
         user: { ...activeUser, accessToken: `fake-${activeUser.role}-token` },
       });
     }
-    if (path === '/auth/register' && method === 'POST') {
-      return json(
-        {
-          message: 'Register success',
-          user: { ...MOCK_AUTHOR, accessToken: 'fake-author-token' },
-        },
-        201
-      );
-    }
     if (path === '/auth/logout' && method === 'POST') {
       return json({ message: 'Logout success' });
     }

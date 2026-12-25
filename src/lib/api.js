@@ -115,7 +115,6 @@ export const api = {
 
   // Auth endpoints
   login: (payload) => fetchApi('/auth/login', { method: 'POST', body: payload }),
-  register: (payload) => fetchApi('/auth/register', { method: 'POST', body: payload }),
   logout: () => fetchApi('/auth/logout', { method: 'POST' }),
   getProfile: () => fetchApi('/profiles'),
 

@@ -10,7 +10,6 @@ const CategoryDetailPage = lazy(() => import('./pages/CategoryDetailPage'));
 const TagsPage = lazy(() => import('./pages/TagsPage'));
 const TagDetailPage = lazy(() => import('./pages/TagDetailPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
-const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const DashboardLayout = lazy(() => import('./components/dashboard/DashboardLayout'));
 const DashboardOverview = lazy(() => import('./pages/dashboard/DashboardOverview'));
 const ArticleIndex = lazy(() => import('./pages/dashboard/articles/ArticleIndex'));
@@ -59,7 +58,6 @@ function App() {
                         <Route path="/tags" element={<TagsPage />} />
                         <Route path="/tags/:slug" element={<TagDetailPage />} />
                         <Route path="/login" element={<LoginPage />} />
-                        <Route path="/register" element={<RegisterPage />} />
 
                         <Route path="/dashboard" element={<DashboardLayout />}>
                             <Route index element={<DashboardOverview />} />

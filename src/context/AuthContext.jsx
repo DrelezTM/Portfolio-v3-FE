@@ -62,21 +62,6 @@ export function AuthProvider({ children }) {
     return res;
   };
 
-  const register = async (payload) => {
-    const res = await api.register(payload);
-    const accessToken = res?.user?.accessToken;
-    const userData = {
-      fullname: res?.user?.fullname,
-      username: res?.user?.username,
-      email: res?.user?.email,
-      role: res?.user?.role,
-    };
-    setStoredAuth(accessToken, userData);
-    setToken(accessToken);
-    setUser(userData);
-    return res;
-  };
-
   const logout = async () => {
     try {
       if (getStoredToken()) {
@@ -100,7 +85,6 @@ export function AuthProvider({ children }) {
         isAdmin: user?.role === 'admin',
         initializing,
         login,
-        register,
         logout,
         refreshUser: syncProfile,
       }}

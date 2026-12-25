@@ -19,22 +19,10 @@ test.describe('Auth Pages & Route Guards', () => {
     await expect(page.getByRole('heading', { name: /Welcome, Super Admin/i })).toBeVisible();
   });
 
-  test('/register renders without navbar, has Back & theme toggle, and registers to /dashboard', async ({ page }) => {
-    await setupMockApi(page, { role: 'author' });
+  test('/register redirects to /', async ({ page }) => {
+    await setupMockApi(page);
     await page.goto('/register');
-
-    await expect(page.locator('nav')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Create an account' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Back/i })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Toggle theme' })).toBeVisible();
-
-    await page.getByLabel(/Full Name/i).fill('New Author');
-    await page.getByLabel(/Username/i).fill('new_author');
-    await page.getByLabel(/Email/i).fill('new_author@example.test');
-    await page.getByLabel(/^Password$/i).fill('Password123');
-    await page.getByRole('button', { name: /Create Account/i }).click();
-
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('unauthenticated /dashboard redirects to /login', async ({ page }) => {

@@ -142,13 +142,6 @@ export default function LoginPage() {
                                 <ArrowLeft className="w-4 h-4" />
                                 Back
                             </Link>
-
-                            <p className="text-center text-xs text-muted-foreground pt-2 border-t border-border/80">
-                                Don&apos;t have an account?{' '}
-                                <Link to="/register" className="font-mono text-emerald-500 hover:underline">
-                                    Register
-                                </Link>
-                            </p>
                         </form>
                     </div>
                 </div>
