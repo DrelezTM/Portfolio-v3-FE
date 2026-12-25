@@ -1,4 +1,20 @@
 import { useEffect, useRef } from 'react';
+import DOMPurify from 'dompurify';
+
+const SANITIZE_CONFIG = {
+    ALLOWED_TAGS: [
+        'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+        'p', 'br', 'hr',
+        'strong', 'b', 'em', 'i', 'u', 's', 'del',
+        'ul', 'ol', 'li',
+        'blockquote', 'pre', 'code',
+        'a', 'img',
+        'table', 'thead', 'tbody', 'tr', 'th', 'td',
+        'span', 'div',
+    ],
+    ALLOWED_ATTR: ['href', 'target', 'rel', 'src', 'alt', 'title', 'class', 'width', 'height'],
+    ALLOW_DATA_ATTR: false,
+};
 
 let lowlightPromise = null;
 function getLowlight() {
@@ -61,7 +77,7 @@ export default function ArticleContent({ content = '' }) {
         if (!root) return;
 
         let cancelled = false;
-        root.innerHTML = content || '';
+        root.innerHTML = DOMPurify.sanitize(content || '', SANITIZE_CONFIG);
 
         const preNodes = Array.from(root.querySelectorAll('pre'));
         if (preNodes.length === 0) return;
