@@ -5,7 +5,7 @@ const AuthContext = createContext(null);
 
 function readCachedUser() {
   try {
-    const raw = localStorage.getItem(USER_KEY);
+    const raw = sessionStorage.getItem(USER_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;

@@ -203,8 +203,8 @@ export async function seedAuthSession(page, role = 'admin') {
   const user = role === 'admin' ? MOCK_ADMIN : MOCK_AUTHOR;
   await page.addInitScript(
     ({ token, userObj }) => {
-      localStorage.setItem('auth_token', token);
-      localStorage.setItem('auth_user', JSON.stringify(userObj));
+      sessionStorage.setItem('auth_token', token);
+      sessionStorage.setItem('auth_user', JSON.stringify(userObj));
     },
     { token: `fake-${role}-token`, userObj: user }
   );

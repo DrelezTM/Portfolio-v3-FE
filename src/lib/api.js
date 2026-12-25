@@ -8,15 +8,17 @@ export const TOKEN_KEY = 'auth_token';
 export const USER_KEY = 'auth_user';
 
 export function getStoredToken() {
-  return localStorage.getItem(TOKEN_KEY);
+  return sessionStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredAuth(token, user) {
-  if (token) localStorage.setItem(TOKEN_KEY, token);
-  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+  if (token) sessionStorage.setItem(TOKEN_KEY, token);
+  if (user) sessionStorage.setItem(USER_KEY, JSON.stringify(user));
 }
 
 export function clearStoredAuth() {
+  sessionStorage.removeItem(TOKEN_KEY);
+  sessionStorage.removeItem(USER_KEY);
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 }
