@@ -183,8 +183,8 @@ export default function ProjectForm() {
                                 value={thumbnail}
                                 onChange={setThumbnail}
                                 currentUrl={getMediaUrl(currentThumbnail)}
-                                accept="image/jpeg,image/png,image/gif,image/svg+xml"
-                                hint="JPEG, PNG, JPG, GIF, SVG (max 2MB) — click or drag & drop"
+                                accept="image/jpeg,image/png,image/gif,image/webp"
+                                hint="JPEG, PNG, JPG, GIF, WEBP (max 2MB) — click or drag & drop"
                             />
                         </Field>
                         <div className="flex items-center justify-end gap-2 pt-4 border-t border-border/80">
